@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>(주)현대이앤씨 | 철거부터 사후관리까지 | 시안 D</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --navy:#16284E; --ink:#1A2233; --sub:#5A6478; --line:#E2E7EF; --bg:#EEF2F7;
+  --blue:#1B7BC4; --indigo:#2B3990; --grad:linear-gradient(120deg,#1B7BC4 0%,#2B3990 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;word-break:keep-all;line-height:1.6}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;font-weight:600;font-size:15px;transition:.25s}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 10px 24px -10px rgba(43,57,144,.55)}
+.btn-primary:hover{transform:translateY(-2px)}
+.arr{width:16px;height:16px}
+
+/* header */
+header{position:fixed;left:0;right:0;top:0;z-index:60;background:rgba(255,255,255,.82);backdrop-filter:blur(12px);border-bottom:1px solid rgba(22,40,78,.06)}
+.hd{height:76px;display:flex;align-items:center;justify-content:space-between;max-width:1376px;margin:0 auto;padding:0 32px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo .mark{height:38px;width:auto}
+.logo .kname{height:14px;width:auto;margin-top:3px}
+nav ul{display:flex;gap:46px;list-style:none}
+nav a{font-size:16px;font-weight:600}
+nav a:hover{color:var(--blue)}
+.hd-r{display:flex;align-items:center;gap:20px}
+.tel{display:flex;flex-direction:column;line-height:1.2;text-align:right}
+.tel span{font-size:11px;color:var(--sub)}
+.tel b{font-size:16px;color:var(--navy)}
+.hd-r .btn{height:42px;padding:0 20px;font-size:14px}
+.burger{display:none;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:#fff;align-items:center;justify-content:center}
+.burger i{display:block;width:16px;height:2px;background:var(--navy);box-shadow:0 5px 0 var(--navy),0 -5px 0 var(--navy)}
+
+/* build scroll section */
+#build{position:relative;height:820vh;background:var(--bg)}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--bg)}
+.gl{position:absolute;inset:0}
+.gl canvas{display:block;width:100%!important;height:100%!important}
+.fallback{position:absolute;inset:0;display:none}
+.fallback img{width:100%;height:100%;object-fit:cover}
+.fallback::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(238,242,247,.96) 0%,rgba(238,242,247,.75) 40%,rgba(238,242,247,0) 70%)}
+body.nogl .fallback{display:block}
+body.nogl .gl,body.nogl .tags{display:none}
+
+.intro{position:absolute;z-index:5;left:max(32px,calc((100vw - 1376px)/2 + 32px));top:50%;transform:translateY(-46%);max-width:600px;transition:opacity .2s}
+.intro h1{font-size:58px;line-height:1.2;letter-spacing:-.035em;color:var(--navy);margin:20px 0 22px;font-weight:800}
+.intro h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro p{font-size:17.5px;color:var(--sub);max-width:520px}
+.intro .facts{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.intro .facts span{font-size:13.5px;font-weight:600;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+.hint{position:absolute;z-index:5;left:50%;bottom:34px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:12px;letter-spacing:.2em;color:var(--sub);transition:opacity .2s}
+.mouse{width:24px;height:38px;border:2px solid #9AA6BD;border-radius:14px;position:relative}
+.mouse::after{content:"";position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--blue);animation:wheel 1.6s infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(-3px)}30%{opacity:1}100%{opacity:0;transform:translateY(10px)}}
+
+.panel{position:absolute;z-index:5;left:max(32px,calc((100vw - 1376px)/2 + 32px));top:50%;transform:translateY(-44%);width:410px;opacity:0;pointer-events:none;transition:opacity .25s}
+.panel.show{pointer-events:auto}
+.panel .inner{transition:opacity .22s,transform .22s}
+.panel .inner.swap{opacity:0;transform:translateY(10px)}
+.pno{display:flex;align-items:baseline;gap:10px;font-weight:800;letter-spacing:-.03em}
+.pno b{font-size:76px;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pno span{font-size:18px;color:#9AA6BD}
+.pstep{font-size:12.5px;font-weight:700;letter-spacing:.18em;color:var(--blue);margin-top:18px}
+.ptitle{font-size:34px;line-height:1.3;letter-spacing:-.03em;color:var(--navy);margin-top:8px;font-weight:800}
+.pdesc{font-size:16px;color:var(--sub);margin-top:14px}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.badges span{font-size:12.5px;font-weight:700;color:var(--indigo);background:#E6ECFA;border-radius:6px;padding:5px 10px}
+.works{margin-top:22px;display:flex;flex-direction:column;gap:10px}
+.work{background:rgba(255,255,255,.88);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:center}
+.work i{font-style:normal;grid-row:span 2;font-size:13px;font-weight:700;color:#fff;background:var(--navy);border-radius:8px;padding:6px 9px;font-variant-numeric:tabular-nums}
+.work b{font-size:14.5px;color:var(--navy)}
+.work small{font-size:13.5px;color:var(--sub);line-height:1.45}
+.wlabel{font-size:12px;color:#8A94A8;margin-top:22px;font-weight:600;letter-spacing:.04em}
+
+.steps{position:absolute;z-index:6;right:max(28px,calc((100vw - 1376px)/2 + 28px));top:50%;transform:translateY(-50%);list-style:none;display:flex;flex-direction:column;gap:6px;opacity:0;transition:opacity .25s}
+.steps li{display:flex;align-items:center;justify-content:flex-end;gap:12px;cursor:pointer;padding:6px 0;font-size:13px;color:#8A94A8;font-weight:600}
+.steps li em{font-style:normal;transition:.2s}
+.steps li i{width:30px;height:30px;border-radius:50%;border:1px solid #C9D2E0;background:#fff;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:11.5px;font-weight:700;color:#8A94A8;transition:.25s}
+.steps li.done i{border-color:var(--blue);color:var(--blue)}
+.steps li.on{color:var(--navy)}
+.steps li.on i{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 6px 16px -6px rgba(43,57,144,.7)}
+.steps li:hover{color:var(--navy)}
+.prog{position:absolute;z-index:6;left:0;bottom:0;height:3px;width:100%;background:rgba(22,40,78,.06)}
+.prog i{display:block;height:100%;width:0;background:var(--grad)}
+.note{position:absolute;z-index:6;right:max(28px,calc((100vw - 1376px)/2 + 28px));bottom:20px;font-size:12px;color:#8A94A8}
+.tags{position:absolute;inset:0;z-index:4;pointer-events:none}
+.tag{position:absolute;left:0;top:0;transform:translate(-50%,-140%);white-space:nowrap;font-size:12.5px;font-weight:700;color:#fff;background:var(--navy);border-radius:999px;padding:6px 12px;opacity:0;box-shadow:0 8px 20px -8px rgba(22,40,78,.6)}
+.tag::after{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:var(--navy)}
+.tag.blue{background:var(--blue)}.tag.blue::after{border-top-color:var(--blue)}
+
+/* summary */
+.summary{padding:130px 0 110px;background:#fff}
+.summary h2{font-size:46px;line-height:1.3;letter-spacing:-.035em;color:var(--navy);margin-top:16px}
+.summary h2 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.chain{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:34px}
+.chain span{font-size:14.5px;font-weight:600;color:var(--navy);background:#F3F6FA;border:1px solid var(--line);border-radius:999px;padding:8px 16px}
+.chain svg{width:14px;height:14px;color:#9AA6BD}
+.nums{display:grid;grid-template-columns:repeat(4,1fr);margin-top:64px;border-top:1px solid var(--line)}
+.nums div{padding:30px 24px 0 0}
+.nums div+div{padding-left:28px;border-left:1px solid var(--line)}
+.nums b{display:block;font-size:46px;letter-spacing:-.03em;color:var(--navy);line-height:1.15}
+.nums b sup{font-size:18px;color:var(--blue);margin-left:4px;vertical-align:top;position:relative;top:8px}
+.nums span{font-size:14.5px;color:var(--sub)}
+
+/* photos */
+.photos{padding:0 0 120px;background:#fff}
+.ph-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:36px}
+.ph-head h3{font-size:32px;letter-spacing:-.03em;color:var(--navy);margin-top:12px;line-height:1.35}
+.ph-head p{color:var(--sub);font-size:15px;max-width:420px}
+.ph{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:260px 260px;gap:16px}
+.ph figure{position:relative;border-radius:14px;overflow:hidden;background:#dfe5ee}
+.ph figure:first-child{grid-row:span 2}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.ph figure:hover img{transform:scale(1.04)}
+.ph figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 20px 18px;background:linear-gradient(180deg,rgba(14,26,56,0),rgba(14,26,56,.82));color:#fff}
+.ph figcaption b{display:block;font-size:15.5px;line-height:1.4}
+.ph figcaption small{font-size:12.5px;color:#C9D4E8}
+.ph figcaption em{font-style:normal;font-size:11px;font-weight:700;border:1px solid rgba(255,255,255,.5);border-radius:4px;padding:1px 6px;margin-left:6px}
+
+/* cta & footer */
+.cta{position:relative;color:#fff;overflow:hidden}
+.cta img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cta::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,26,56,.93) 0%,rgba(22,40,78,.8) 55%,rgba(22,40,78,.5) 100%);z-index:1}
+.cta .wrap{position:relative;z-index:2;padding-top:96px;padding-bottom:96px;display:flex;justify-content:space-between;align-items:center;gap:40px}
+.cta h2{font-size:36px;line-height:1.38;letter-spacing:-.02em;margin-top:12px}
+.cta .eyebrow{color:#9CC6EE}
+.cta p{color:#C9D4E8;margin-top:14px}
+.cta .act{display:flex;flex-direction:column;gap:12px;min-width:280px}
+.cta .act .btn{justify-content:space-between}
+.btn-line{border:1px solid rgba(255,255,255,.45);color:#fff}
+.btn-line:hover{background:rgba(255,255,255,.08)}
+footer{background:#0F1B36;color:#9AA6BD;font-size:14px}
+.ft{display:grid;grid-template-columns:1fr 2fr;gap:60px;padding:60px 0 38px}
+.ft .logo .mark{height:42px}
+.ft dl{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:10px 22px}
+.ft dt{color:#6F7C96}
+.ft dd{color:#D3DAE7}
+.ft-b{border-top:1px solid rgba(255,255,255,.08);padding:22px 0 34px;display:flex;justify-content:space-between;font-size:13px;color:#6F7C96}
+.ft-b a{margin-left:20px}
+
+@media (max-width:1180px){
+  .intro h1{font-size:48px}
+  .panel{width:360px}
+  .ptitle{font-size:30px}
+  .steps li em{display:none}
+}
+@media (max-width:980px){
+  nav,.hd-r .btn,.tel{display:none}
+  .burger{display:flex}
+  .ph{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .ph figure{height:240px}
+  .ph figure:first-child{grid-column:span 2;grid-row:auto;height:300px}
+  .nums{grid-template-columns:repeat(2,1fr)}
+  .nums div:nth-child(3){border-left:0;padding-left:0}
+  .cta .wrap{flex-direction:column;align-items:flex-start}
+  .ft{grid-template-columns:1fr}
+}
+@media (max-width:768px){
+  .hd{height:64px;padding:0 20px}
+  .logo .mark{height:32px}
+  .logo .kname{height:12px}
+  #build{height:760vh}
+  .stage{height:100svh;background:#fff}
+  .gl{top:64px;bottom:auto;height:calc(54svh - 64px)}
+  .fallback{top:64px;bottom:auto;height:calc(54svh - 64px)}
+  .tags{top:64px;bottom:auto;height:calc(54svh - 64px)}
+  .intro{left:20px;right:20px;top:auto;bottom:22px;transform:none;max-width:none}
+  .intro h1{font-size:30px;margin:10px 0 10px}
+  .intro p{font-size:14.5px}
+  .intro .facts{margin-top:14px;gap:6px}
+  .intro .facts span{font-size:12px;padding:5px 10px}
+  .hint{display:none}
+  .panel{left:20px;right:20px;width:auto;top:54svh;transform:none;padding-top:44px}
+  .pno{position:absolute;right:0;top:44px}
+  .pno b{font-size:44px}
+  .pno span{font-size:14px}
+  .pstep{margin-top:0}
+  .ptitle{font-size:23px;margin-top:4px;padding-right:96px}
+  .pdesc{font-size:14px;margin-top:8px}
+  .badges{margin-top:12px}
+  .badges span{font-size:11.5px}
+  .works{margin-top:12px;gap:8px}
+  .work{padding:10px 12px}
+  .work b{font-size:13px}
+  .work small{font-size:12.5px}
+  .work:nth-child(n+2){display:none}
+  .wlabel{display:none}
+  .steps{flex-direction:row;right:20px;left:20px;top:calc(54svh + 10px);transform:none;justify-content:space-between;gap:0}
+  .steps li{padding:0}
+  .steps li i{width:26px;height:26px;font-size:10.5px}
+  .note{left:20px;right:auto;top:76px;bottom:auto;font-size:11px}
+  .tag{font-size:10.5px;padding:4px 9px}
+  .summary{padding:84px 0 72px}
+  .summary h2{font-size:29px}
+  .nums b{font-size:32px}
+  .nums div{padding:22px 14px 0 0}
+  .nums div+div{padding-left:16px}
+  .wrap{padding:0 20px}
+  .ph-head{flex-direction:column;align-items:flex-start;gap:10px}
+  .ph-head h3{font-size:25px}
+  .ph{grid-template-columns:1fr}
+  .ph figure,.ph figure:first-child{grid-column:auto;height:230px}
+  .cta h2{font-size:26px}
+  .cta .act{width:100%;min-width:0}
+  .ft dl{grid-template-columns:auto 1fr}
+  .ft-b{flex-direction:column;gap:10px}
+  .ft-b a{margin:0 16px 0 0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd">
+    <a href="#" class="logo" aria-label="(주)현대이앤씨 홈">
+      <img class="mark" src="assets/logo-color.png" alt="HD ENC">
+      <img class="kname" src="assets/name-color.png" alt="(주)현대이앤씨">
+    </a>
+    <nav><ul>
+      <li><a href="#">회사소개</a></li>
+      <li><a href="#build">사업분야</a></li>
+      <li><a href="#works">시공실적</a></li>
+      <li><a href="#contact">고객지원</a></li>
+    </ul></nav>
+    <div class="hd-r">
+      <div class="tel"><span>대표전화</span><b>041-546-6688</b></div>
+      <a href="#contact" class="btn btn-primary">견적문의</a>
+      <button class="burger" aria-label="전체 메뉴"><i></i></button>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="build">
+  <div class="stage" id="stage">
+    <div class="gl" id="gl"></div>
+    <div class="fallback"><img src="assets/cleanroom-hall.jpg" alt="대한약품공업 GMP 크린룸 내부"></div>
+    <div class="tags" id="tags"></div>
+
+    <div class="intro" id="intro">
+      <div class="eyebrow">How we build · Since 1980</div>
+      <h1>철거부터 사후관리까지,<br><em>한 회사가 끝까지</em> 짓습니다</h1>
+      <p>철거·토목·골조·판넬·창호·공조·클린룸, 그리고 준공 뒤 GMP 시설 유지보수까지. 스크롤하면 현대이앤씨가 GMP 공장을 짓는 과정이 펼쳐집니다.</p>
+      <div class="facts"><span>시공실적 102건</span><span>제약·GMP 61건</span><span>제약·바이오 발주처 20곳</span></div>
+    </div>
+    <div class="hint" id="hint"><div class="mouse"></div>SCROLL</div>
+
+    <div class="panel" id="panel"><div class="inner" id="pinner"></div></div>
+    <ol class="steps" id="steps"></ol>
+    <div class="note">공정 순서를 보여주는 연출 이미지입니다</div>
+    <div class="prog"><i id="prog"></i></div>
+  </div>
+</section>
+
+<section class="summary">
+  <div class="wrap">
+    <div class="eyebrow">One-stop Construction</div>
+    <h2>철거부터 사후관리까지,<br><em>한 회사가 끝까지</em> 책임집니다</h2>
+    <div class="chain" id="chain"></div>
+    <div class="nums">
+      <div><b>102<sup>건</sup></b><span>시공실적 (2018~2026)</span></div>
+      <div><b>61<sup>건</sup></b><span>제약·GMP 시공실적</span></div>
+      <div><b>20<sup>곳</sup></b><span>제약·바이오 발주처</span></div>
+      <div><b>1980</b><span>현대공업사 창립</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="photos" id="works">
+  <div class="wrap">
+    <div class="ph-head">
+      <div><div class="eyebrow">Real Sites</div><h3>실제 현장에서 지은 결과</h3></div>
+      <p>위 과정은 연출 이미지이고, 아래는 현대이앤씨가 실제로 시공한 현장입니다.</p>
+    </div>
+    <div class="ph">
+      <figure><img src="assets/cleanroom-hall.jpg" alt="대한약품공업 GMP 크린룸"><figcaption><b>대한약품공업 1동 3층(주사제) GMP·크린룸 공사</b><small>2025 · 2,000평</small></figcaption></figure>
+      <figure><img src="assets/kyungbo-adc-render.jpg" alt="경보제약 ADC동 조감도"><figcaption><b>경보제약 ADC공장 신축공사 중 외부판넬공사<em>조감도</em></b><small>2026</small></figcaption></figure>
+      <figure><img src="assets/ckd-hazard-storage.jpg" alt="종근당 천안공장 위험물 창고"><figcaption><b>종근당 천안공장 위험물 창고 신축공사</b><small>2024</small></figcaption></figure>
+      <figure><img src="assets/umtree-wastewater.jpg" alt="움트리 폐수처리장" style="object-position:center 30%"><figcaption><b>(주)움트리 폐수처리장 신축공사</b><small>2024</small></figcaption></figure>
+      <figure><img src="assets/cleanroom-glass.jpg" alt="크린룸 유리 파티션"><figcaption><b>대한약품공업 주사제동 크린룸 내부</b><small>2025</small></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="contact">
+  <img src="assets/hq-building.jpg" alt="현대이앤씨 사업장">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Contact</div>
+      <h2>부지 정리부터 준공 후 관리까지,<br>한 번의 상담으로 시작하세요.</h2>
+      <p>충남 아산시 장존길 197-8 · 사업장 부지 1,250평</p>
+    </div>
+    <div class="act">
+      <a href="#" class="btn btn-primary">견적문의 하기 <svg class="arr" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></a>
+      <a href="tel:0415466688" class="btn btn-line">TEL 041-546-6688 <svg class="arr" viewBox="0 0 16 16" fill="none"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div class="logo"><img class="mark" src="assets/logo-white.png" alt="HD ENC"><img class="kname" src="assets/name-white.png" alt="(주)현대이앤씨"></div>
+      <dl>
+        <dt>상호</dt><dd>(주)현대이앤씨</dd><dt>대표이사</dt><dd>이주희</dd>
+        <dt>사업자등록번호</dt><dd>548-87-00653</dd><dt>주소</dt><dd>충남 아산시 장존길 197-8 (장존동)</dd>
+        <dt>TEL</dt><dd>041-546-6688</dd><dt>FAX</dt><dd>041-545-6344</dd>
+        <dt>E-mail</dt><dd>hd@hdenc.com</dd><dt>면허</dt><dd>건축공사업 · 금속창호지붕공사업 · 구조물해체비계공사업</dd>
+      </dl>
+    </div>
+    <div class="ft-b"><span>© HYUNDAI ENC. All rights reserved.</span><span><a href="#">개인정보처리방침</a><a href="#">이메일무단수집거부</a></span></div>
+  </div>
+</footer>
+
+<script>
+/* step data (지명원 기반) */
+window.STEPS=[
+ {t:'철거·부지정리',s:'철거',d:'기존 건물과 구조물을 안전하게 해체하고 비계를 세워 부지를 정리합니다. 2025년 구조물해체·비계공사업 면허를 추가 등록했습니다.',b:['구조물해체·비계공사업','2025 등록'],w:[['2026','안국약품(주)','합성동 및 부속동 철거 공사'],['2026','(주)경보제약','세파/일반 분리 주사1공장 비무균동 철거공사']]},
+ {t:'토목·기초',s:'토목',d:'부지를 파고 다져 기초를 놓습니다. 넓은 신규 부지 토목부터 침하된 기초 보강까지 맡습니다.',b:['건설사업','철거·토목·건축 종합건설'],w:[['2023','(주)경보제약','신규매입부지 토목공사 (5,300평)'],['2026','(주)테라젠이텍스','주차장 침하 기초 보강공사']]},
+ {t:'골조·건축',s:'골조',d:'기둥과 보를 층층이 세워 건물의 뼈대를 만듭니다. 종합건설 건축공사업으로 생산동·창고 신축을 수행합니다.',b:['건축공사업','종합건설 · 2017'],w:[['2025','(주)동성제약','생산창고 M동, N동 신축공사'],['2024','(주)종근당','천안공장 위험물 창고 신축공사']]},
+ {t:'판넬·외벽',s:'판넬',d:'외벽 판넬을 한 장씩 붙여 건물의 외피를 완성합니다. 신축 외부판넬부터 기존 외벽 교체까지 직접 시공합니다.',b:['전문 엔지니어링','판넬공사'],w:[['2026','(주)경보제약','ADC공장 신축공사 중 외부판넬공사'],['2026','(주)바이넥스','송도공장 외벽 SGP 판넬 교체 공사']]},
+ {t:'금속·창호·지붕',s:'창호',d:'창호와 지붕, 캐노피 같은 금속 마감으로 외관을 마무리합니다. 2024년 금속창호·지붕공사업 면허를 추가 등록했습니다.',b:['금속창호·지붕공사업','2024 등록'],w:[['2020','(주)종근당','천안공장 자동화 창고 금속 창호 공사']]},
+ {t:'공조설비·클린룸',s:'클린룸',d:'건물 안에 GMP·HACCP 기준의 클린룸을 만들고, 공조기와 덕트로 깨끗한 공기와 항온항습 환경을 유지합니다.',b:['공조설비','클린룸 GMP·HACCP','항온항습'],w:[['2025','대한약품공업(주)','1동 3층(주사제) GMP / 크린룸 공사 (2,000평)'],['2023','맥널티제약(주)','포장실 크린룸 및 공조설비 공사'],['2024','익수제약(주)','공조기 및 덕트 교체공사']]},
+ {t:'사후관리',s:'사후관리',d:'준공 뒤에도 GMP 시설 리모델링과 유지보수, 에너지 절감 V/E(Value Engineering)로 시설을 계속 관리합니다.',b:['GMP 시설 유지보수','리모델링','에너지 절감 V/E'],w:[['2023','하나머티리얼즈','시설물 유지보수 공사'],['2019','(주)종근당','천안공장 바이오동 보수공사']]}
+];
+setTimeout(function(){ if(!window.__d3ok) document.body.classList.add('nogl'); },6000);
+</script>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+window.__d3ok = true;
+
+const STEPS = window.STEPS;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const seg=(p,a,b)=>clamp((p-a)/(b-a));
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const eo=t=>1-Math.pow(1-t,3);
+const S0=0.05, SL=0.125;
+const sp=(p,k)=>seg(p,S0+k*SL,S0+(k+1)*SL);
+const MOB = innerWidth<=768;
+let rnd=7; const rand=()=>{rnd=(rnd*16807)%2147483647;return (rnd-1)/2147483646;};
+
+/* ---------- UI ---------- */
+const stepsEl=document.getElementById('steps'), pinner=document.getElementById('pinner'), panel=document.getElementById('panel');
+const intro=document.getElementById('intro'), hint=document.getElementById('hint'), prog=document.getElementById('prog');
+const build=document.getElementById('build');
+stepsEl.innerHTML=STEPS.map((s,i)=>`<li data-k="${i}"><em>${s.s}</em><i>${String(i+1).padStart(2,'0')}</i></li>`).join('');
+document.getElementById('chain').innerHTML=STEPS.map((s,i)=>`<span>${String(i+1).padStart(2,'0')} ${s.t}</span>`).join('<svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10m-4-4 4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg>');
+const scrollRange=()=>build.offsetHeight-innerHeight;
+stepsEl.querySelectorAll('li').forEach(li=>li.onclick=()=>{
+  const k=+li.dataset.k; const p=S0+k*SL+SL*0.82;
+  window.scrollTo({top:build.offsetTop+p*scrollRange(),behavior:'smooth'});
+});
+function stepHTML(k){
+  const s=STEPS[k];
+  return `<div class="pno"><b>${String(k+1).padStart(2,'0')}</b><span>/ 07</span></div>
+  <div class="pstep">STEP ${String(k+1).padStart(2,'0')}</div>
+  <h2 class="ptitle">${s.t}</h2>
+  <p class="pdesc">${s.d}</p>
+  <div class="badges">${s.b.map(x=>`<span>${x}</span>`).join('')}</div>
+  <div class="wlabel">관련 시공실적</div>
+  <div class="works">${s.w.map(w=>`<div class="work"><i>${w[0]}</i><b>${w[1]}</b><small>${w[2]}</small></div>`).join('')}</div>`;
+}
+let curStep=-2, swapT;
+function setStep(k){
+  if(k===curStep) return; curStep=k;
+  stepsEl.querySelectorAll('li').forEach((li,i)=>{li.classList.toggle('on',i===k);li.classList.toggle('done',i<k);});
+  if(k<0) return;
+  pinner.classList.add('swap'); clearTimeout(swapT);
+  swapT=setTimeout(()=>{pinner.innerHTML=stepHTML(k);pinner.classList.remove('swap');},180);
+}
+function updateUI(P){
+  const io=1-seg(P,0.006,0.036);
+  intro.style.opacity=io; intro.style.visibility=io<0.01?'hidden':'visible';
+  hint.style.opacity=1-seg(P,0.0,0.012);
+  const po=seg(P,0.032,0.055);
+  panel.style.opacity=po; panel.classList.toggle('show',po>0.5);
+  stepsEl.style.opacity=po;
+  prog.style.width=(P*100).toFixed(2)+'%';
+  const k=P<S0?-1:Math.min(6,Math.floor((P-S0)/SL));
+  setStep(k<0?0:k);
+}
+
+/* ---------- three.js ---------- */
+const host=document.getElementById('gl');
+let renderer;
+try{
+  renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+}catch(e){ document.body.classList.add('nogl'); }
+if(renderer){
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure=1.08;
+host.appendChild(renderer.domElement);
+
+const BG=new THREE.Color(MOB?'#f2f5f9':'#eef2f7');
+const scene=new THREE.Scene();
+scene.background=BG;
+scene.fog=new THREE.Fog(BG,120,260);
+const camera=new THREE.PerspectiveCamera(28,1,1,600);
+
+scene.add(new THREE.HemisphereLight('#ffffff','#d5dde8',1.9));
+const sun=new THREE.DirectionalLight('#ffffff',2.6);
+sun.position.set(38,62,30); sun.castShadow=true;
+sun.shadow.mapSize.set(MOB?1024:2048,MOB?1024:2048);
+Object.assign(sun.shadow.camera,{left:-48,right:48,top:48,bottom:-48,near:1,far:180});
+sun.shadow.bias=-0.0004; sun.shadow.normalBias=0.03;
+scene.add(sun);
+const fill=new THREE.DirectionalLight('#dbe8ff',0.7); fill.position.set(-40,25,-20); scene.add(fill);
+
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.7,metalness:0},o));
+const mat={
+  ground:M('#f3f6fa',{roughness:1}), pad:M('#e9eef4',{roughness:1}),
+  oldA:M('#cfc8bb',{roughness:.95}), oldB:M('#c6bfb2',{roughness:.95}), oldR:M('#a9a49b',{roughness:.9}), oldW:M('#56606f',{roughness:.5}),
+  earth:M('#bcae99',{roughness:1}), earthD:M('#a89a85',{roughness:1}),
+  conc:M('#cfd4da',{roughness:.85}), steel:M('#33425f',{roughness:.45,metalness:.45}),
+  panel:M('#f8f9fb',{roughness:.5}), panelB:M('#eef1f5',{roughness:.5}),
+  glass:M('#3f6fae',{roughness:.12,metalness:.35,transparent:true,opacity:.92}),
+  blue:M('#1B7BC4',{roughness:.4}), indigo:M('#2B3990',{roughness:.4}),
+  metal:M('#8794a8',{roughness:.35,metalness:.6}), roof:M('#d8dde5',{roughness:.8}),
+  room:new THREE.MeshStandardMaterial({color:'#d3e8ff',roughness:.25,transparent:true,opacity:.72,depthWrite:false}),
+  hepa:M('#cfe6ff',{emissive:'#7fbfff',emissiveIntensity:.35}),
+  duct:M('#9fb3cc',{roughness:.3,metalness:.6}), ahu:M('#e3e8ee',{roughness:.45}), fan:M('#4a5872',{roughness:.5,metalness:.4}),
+  equip:M('#c4ccd7',{roughness:.3,metalness:.5}),
+  crane:M('#1B7BC4',{roughness:.5,metalness:.2}), craneD:M('#2B3990',{roughness:.5}),
+  leaf:M('#b9d6c2',{roughness:.9}), trunk:M('#9a8f84',{roughness:.9}),
+};
+const geoCache={};
+function box(w,h,d,m,base=false){
+  const key=w+'_'+h+'_'+d+'_'+base;
+  let g=geoCache[key];
+  if(!g){ g=new THREE.BoxGeometry(w,h,d); if(base) g.translate(0,h/2,0); geoCache[key]=g; }
+  const mesh=new THREE.Mesh(g,m); mesh.castShadow=true; mesh.receiveShadow=true; return mesh;
+}
+const anims=[]; const add=f=>anims.push(f);
+
+/* layout */
+const BX=2, W=24, D=16, FH=4.6, NF=3, Y0=0.6, H=Y0+NF*FH;
+const X0=BX-W/2, X1=BX+W/2, Z0=-D/2, Z1=D/2;
+const AX0=X0-9.5, AX1=X0, AZ0=-8, AZ1=2, AH=5.2;
+
+/* ground */
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(700,700),mat.ground); ground.rotation.x=-Math.PI/2; ground.receiveShadow=true; scene.add(ground);
+const pad=new THREE.Mesh(new THREE.PlaneGeometry(58,40),mat.pad); pad.rotation.x=-Math.PI/2; pad.position.set(-3,0.01,0); pad.receiveShadow=true; scene.add(pad);
+const grid=new THREE.GridHelper(58,29,'#c3cddb','#d2dae5'); grid.scale.z=40/58; grid.position.set(-3,0.02,0);
+grid.material.transparent=true; grid.material.opacity=.55; scene.add(grid);
+{ const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-32,0.03,-20),new THREE.Vector3(26,0.03,-20),new THREE.Vector3(26,0.03,20),new THREE.Vector3(-32,0.03,20),new THREE.Vector3(-32,0.03,-20)]);
+  scene.add(new THREE.Line(g,new THREE.LineBasicMaterial({color:'#9fb0c8'}))); }
+
+/* STEP 1: old structure + scaffold */
+const oldG=new THREE.Group(); scene.add(oldG);
+const chunks=[];
+{ const nx=MOB?5:7, nz=MOB?3:4, ow=20, od=12, ox=-1, oz=0, fh=3.4, nfl=2;
+  const cw=ow/nx, cd=od/nz, gp=0.05;
+  const winM=mat.oldW;
+  const mk=(m,w,h,d,p0,j)=>{ const c=box(w,h,d,m); c.position.copy(p0); oldG.add(c);
+    chunks.push({m:c,p0,dl:(nfl-j)*0.16+rand()*0.14,dx:(rand()-.5)*5,dz:(rand()-.5)*5,rx:(rand()-.5)*2.4,rz:(rand()-.5)*2.4,ry:(rand()-.5)*1.5}); return c; };
+  for(let j=0;j<nfl;j++){
+    for(let i=0;i<nx;i++){ for(const k of [0,nz-1]){ const c=mk((i+j)%2?mat.oldA:mat.oldB,cw-gp,fh-gp,0.5,new THREE.Vector3(ox-ow/2+cw*(i+.5),fh*(j+.5),oz+(k?od/2-0.25:-od/2+0.25)),j);
+      const wn=box(cw*0.5,fh*0.38,0.12,winM); wn.position.set(0,0.2,k?0.27:-0.27); wn.castShadow=false; c.add(wn); } }
+    for(let k=0;k<nz;k++){ for(const i of [0,1]){ const c=mk((k+j)%2?mat.oldA:mat.oldB,0.5,fh-gp,cd-gp,new THREE.Vector3(i?ox+ow/2-0.25:ox-ow/2+0.25,fh*(j+.5),oz-od/2+cd*(k+.5)),j);
+      const wn=box(0.12,fh*0.38,cd*0.5,winM); wn.position.set(i?0.27:-0.27,0.2,0); wn.castShadow=false; c.add(wn); } }
+  }
+  for(let i=0;i<nx;i++)for(let k=0;k<nz;k++){ mk(mat.oldR,cw-gp,0.55,cd-gp,new THREE.Vector3(ox-ow/2+cw*(i+.5),fh*nfl+0.28,oz-od/2+cd*(k+.5)),nfl); }
+}
+add(P=>{
+  const t=sp(P,0);
+  for(const c of chunks){
+    const u=ease(seg(t,0.16+c.dl,0.16+c.dl+0.3));
+    c.m.visible=u<0.995;
+    if(!c.m.visible) continue;
+    c.m.position.set(c.p0.x+c.dx*u, c.p0.y*(1-u*u)+0.4*u*u, c.p0.z+c.dz*u);
+    c.m.rotation.set(c.rx*u,c.ry*u,c.rz*u);
+    const s=1-0.82*u; c.m.scale.set(s,s,s);
+  }
+});
+/* rubble/dust */
+const dustN=MOB?60:160, dustPos=new Float32Array(dustN*3), dustSeed=[];
+for(let i=0;i<dustN;i++){dustSeed.push([(rand()-.5)*24-1,(rand())*6,(rand()-.5)*15,rand()]);}
+const dustGeo=new THREE.BufferGeometry(); dustGeo.setAttribute('position',new THREE.BufferAttribute(dustPos,3));
+const dustMat=new THREE.PointsMaterial({color:'#b5aa9a',size:0.55,transparent:true,opacity:0,depthWrite:false});
+const dust=new THREE.Points(dustGeo,dustMat); scene.add(dust);
+add((P,time)=>{
+  const t=sp(P,0); const o=seg(t,0.3,0.5)*(1-seg(t,0.8,0.97));
+  dustMat.opacity=o*0.55; dust.visible=o>0.01;
+  if(dust.visible){ for(let i=0;i<dustN;i++){const s=dustSeed[i]; const f=(time*0.15+s[3])%1; dustPos[i*3]=s[0]+Math.sin(f*6+i)*0.6; dustPos[i*3+1]=s[1]*f*1.4+0.3; dustPos[i*3+2]=s[2];} dustGeo.attributes.position.needsUpdate=true; }
+});
+const scafMat=new THREE.LineBasicMaterial({color:'#7f8da5',transparent:true,opacity:0});
+{ const pts=[]; const xa=-11.9, xb=9.9, za=-6.9, zb=6.9, hT=9.6;
+  const per=[]; for(let x=xa;x<=xb+0.01;x+=2.2){per.push([x,za]);per.push([x,zb]);} for(let z=za+2.3;z<zb-0.1;z+=2.3){per.push([xa,z]);per.push([xb,z]);}
+  for(const p of per){pts.push(p[0],0,p[1],p[0],hT,p[1]);}
+  for(let y=1.6;y<=hT+0.01;y+=1.6){ pts.push(xa,y,za,xb,y,za, xa,y,zb,xb,y,zb, xa,y,za,xa,y,zb, xb,y,za,xb,y,zb); }
+  for(let x=xa;x<xb-0.1;x+=2.2){ pts.push(x,0,zb,x+2.2,3.2,zb, x,3.2,zb,x+2.2,6.4,zb); }
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));
+  const sc=new THREE.LineSegments(g,scafMat); scene.add(sc);
+  add(P=>{const t=sp(P,0); const o=seg(t,0.0,0.14)*(1-seg(t,0.62,0.82)); scafMat.opacity=o*0.85; sc.visible=o>0.01;});
+}
+
+/* STEP 2: earthwork + foundation */
+const earth=box(W+5,0.08,D+5,mat.earth); earth.position.set(BX,0.04,0); scene.add(earth);
+const earthA=box(AX1-AX0+3,0.08,AZ1-AZ0+3,mat.earth); earthA.position.set((AX0+AX1)/2,0.045,(AZ0+AZ1)/2); scene.add(earthA);
+const mounds=[]; for(let i=0;i<5;i++){ const m=new THREE.Mesh(new THREE.ConeGeometry(1.6+rand()*1.2,1.4+rand(),7),mat.earthD); m.castShadow=true; m.position.set(X0-2+i*5.2,0,Z0-6-rand()*3); scene.add(m); mounds.push(m); }
+add(P=>{
+  const t=sp(P,1); const s=eo(seg(t,0,0.3))*(1-seg(sp(P,2),0.1,0.4));
+  for(const e of [earth,earthA]){ e.visible=s>0.002; e.scale.set(Math.max(s,.002),1,Math.max(s,.002)); }
+  mounds.forEach((m,i)=>{ const u=eo(seg(t,0.08+i*0.03,0.3+i*0.03))*(1-seg(t,0.75,0.95)); m.visible=u>0.01; m.scale.set(u,u,u); m.position.y=0.7*u; });
+});
+const colXs=[]; for(let i=0;i<=4;i++) colXs.push(X0+i*6);
+const colZs=[Z0,0,Z1];
+const footings=[];
+colXs.forEach(x=>colZs.forEach(z=>{ const f=box(1.5,0.55,1.5,mat.conc,true); f.position.set(x,0,z); scene.add(f); footings.push(f); }));
+add(P=>{ const t=sp(P,1); footings.forEach((f,i)=>{ const u=eo(seg(t,0.24+i*0.012,0.42+i*0.012)); f.visible=u>0.01; f.scale.set(1,Math.max(u,.01),1); }); });
+const slab=box(W+1.2,Y0,D+1.2,mat.conc,true); slab.position.set(BX,0,0); scene.add(slab);
+const slabA=box(AX1-AX0+1,0.5,AZ1-AZ0+1,mat.conc,true); slabA.position.set((AX0+AX1)/2-0.3,0,(AZ0+AZ1)/2); scene.add(slabA);
+add(P=>{ const t=sp(P,1); const u=eo(seg(t,0.5,0.82)); for(const s of [slab,slabA]){ s.visible=u>0.01; s.scale.set(1,Math.max(u,.01),1);} });
+
+/* tower crane */
+const crane=new THREE.Group(); crane.position.set(BX-6,0,Z0-8); scene.add(crane);
+{ const mast=box(1.1,24,1.1,mat.crane,true); crane.add(mast);
+  const lat=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.12,24,1.12,1,8,1)).translate(0,12,0),new THREE.LineBasicMaterial({color:'#e8f2fb'})); crane.add(lat);
+  const top=new THREE.Group(); top.position.y=24; crane.add(top);
+  const jib=box(28,0.9,0.9,mat.crane); jib.position.set(-9,0.45,0); top.add(jib);
+  const cj=box(9,0.9,0.9,mat.craneD); cj.position.set(8,0.45,0); top.add(cj);
+  const cw=box(2.4,2,1.6,mat.conc); cw.position.set(11,-0.6,0); top.add(cw);
+  const cab=box(1.6,1.6,1.6,mat.panel); cab.position.set(0,-0.9,1.3); top.add(cab);
+  const apex=box(0.6,4,0.6,mat.crane,true); top.add(apex);
+  const ln=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,4,0),new THREE.Vector3(-22,0.9,0),new THREE.Vector3(0,4,0),new THREE.Vector3(12,0.9,0),new THREE.Vector3(-16,0,0),new THREE.Vector3(-16,-8,0)]),new THREE.LineBasicMaterial({color:'#2B3990'})); top.add(ln);
+  const hook=box(0.8,0.6,0.8,mat.craneD); hook.position.set(-16,-8.3,0); top.add(hook);
+  crane.userData.top=top;
+}
+add(P=>{
+  const a=eo(seg(sp(P,1),0.55,1)); const r=ease(seg(sp(P,5),0,0.22)); const s=a*(1-r);
+  crane.visible=s>0.01; crane.scale.set(0.6,0.6*Math.max(s,0.01),0.6);
+  crane.userData.top.rotation.y=0.6+P*5.5;
+});
+
+/* STEP 3: steel frame */
+const frame=[];
+for(let f=0;f<NF;f++){
+  const y=Y0+f*FH;
+  let ci=0;
+  colXs.forEach(x=>colZs.forEach(z=>{ const c=box(0.55,FH,0.55,mat.steel,true); c.position.set(x,y,z); scene.add(c); frame.push({m:c,type:'col',f,i:ci++}); }));
+  colZs.forEach(z=>{ const b=box(W,0.55,0.45,mat.steel); b.position.set(BX,y+FH-0.28,z); scene.add(b); frame.push({m:b,type:'bx',f}); });
+  colXs.forEach(x=>{ const b=box(0.45,0.55,D,mat.steel); b.position.set(x,y+FH-0.28,0); scene.add(b); frame.push({m:b,type:'bz',f}); });
+  const dk=box(W+0.5,0.32,D+0.5,mat.conc); dk.position.set(BX,y+FH+0.16,0); scene.add(dk); frame.push({m:dk,type:'deck',f});
+}
+[[AX0,AZ0],[AX0,AZ1],[(AX0+AX1)/2,AZ0],[(AX0+AX1)/2,AZ1],[AX0,(AZ0+AZ1)/2]].forEach((p,i)=>{ const c=box(0.5,AH,0.5,mat.steel,true); c.position.set(p[0],0.5,p[1]); scene.add(c); frame.push({m:c,type:'col',f:0,i:20+i}); });
+{ const dk=box(AX1-AX0+0.6,0.3,AZ1-AZ0+0.6,mat.conc); dk.position.set((AX0+AX1)/2,0.5+AH+0.15,(AZ0+AZ1)/2); scene.add(dk); frame.push({m:dk,type:'deck',f:0}); }
+add(P=>{
+  const t=sp(P,2);
+  for(const o of frame){
+    const b=o.f*0.27; let u;
+    if(o.type==='col'){ u=eo(seg(t,b+o.i*0.004,b+0.13+o.i*0.004)); o.m.scale.set(1,Math.max(u,.01),1); }
+    else if(o.type==='bx'){ u=eo(seg(t,b+0.1,b+0.21)); o.m.scale.set(Math.max(u,.01),1,1); }
+    else if(o.type==='bz'){ u=eo(seg(t,b+0.12,b+0.23)); o.m.scale.set(1,1,Math.max(u,.01)); }
+    else { u=eo(seg(t,b+0.18,b+0.29)); o.m.scale.set(Math.max(u,.01),1,Math.max(u,.01)); }
+    o.m.visible=u>0.01;
+  }
+});
+
+/* cut / restore helpers (STEP 6 cutaway, STEP 7 restore) */
+const cutAmt=P=>ease(seg(sp(P,5),0,0.26))*(1-ease(seg(sp(P,6),0.02,0.3)));
+
+/* STEP 4: panels */
+const panels=[];
+const pw=MOB?4:3, pth=0.26, gap=0.09;
+function facade(f, side){
+  const y=Y0+f*FH, hh=FH-gap;
+  if(side==='front'||side==='back'){
+    const z=side==='front'?Z1+0.16:Z0-0.16; const n=Math.round(W/pw); const w=W/n;
+    for(let i=0;i<n;i++){ const m=box(w-gap,hh,pth,(i+f)%2?mat.panel:mat.panelB); m.position.set(X0+w*(i+.5),y+FH/2,z); scene.add(m);
+      panels.push({m,p0:m.position.clone(),n:new THREE.Vector3(0,0,side==='front'?1:-1),front:side==='front',f}); }
+  } else {
+    const x=side==='right'?X1+0.16:X0-0.16; const n=Math.round(D/pw); const w=D/n;
+    for(let i=0;i<n;i++){ const m=box(pth,hh,w-gap,(i+f)%2?mat.panel:mat.panelB); m.position.set(x,y+FH/2,Z0+w*(i+.5)); scene.add(m);
+      panels.push({m,p0:m.position.clone(),n:new THREE.Vector3(side==='right'?1:-1,0,0),front:false,f}); }
+  }
+}
+for(let f=0;f<NF;f++){ facade(f,'right'); facade(f,'front'); facade(f,'back'); facade(f,'left'); }
+{ // annex panels
+  const y=0.5, hh=AH-gap; const n=Math.round((AX1-AX0)/pw); const w=(AX1-AX0)/n;
+  for(let i=0;i<n;i++){ for(const zz of [[AZ1+0.15,1],[AZ0-0.15,-1]]){ const m=box(w-gap,hh,pth,i%2?mat.panel:mat.panelB); m.position.set(AX0+w*(i+.5),y+AH/2,zz[0]); scene.add(m); panels.push({m,p0:m.position.clone(),n:new THREE.Vector3(0,0,zz[1]),front:false,f:0,annex:1}); } }
+  const n2=Math.round((AZ1-AZ0)/pw), w2=(AZ1-AZ0)/n2;
+  for(let i=0;i<n2;i++){ const m=box(pth,hh,w2-gap,i%2?mat.panel:mat.panelB); m.position.set(AX0-0.15,y+AH/2,AZ0+w2*(i+.5)); scene.add(m); panels.push({m,p0:m.position.clone(),n:new THREE.Vector3(-1,0,0),front:false,f:0,annex:1}); }
+}
+panels.forEach((p,i)=>p.i=i);
+add(P=>{
+  const t=sp(P,3), N=panels.length, c=cutAmt(P);
+  for(const p of panels){
+    const a=(p.i/N)*0.74; const u=eo(seg(t,a,a+0.14));
+    const cc=p.front?c:0;
+    const off=(1-u)*3.2+cc*6;
+    p.m.visible=u>0.02&&cc<0.97;
+    if(!p.m.visible) continue;
+    p.m.position.set(p.p0.x+p.n.x*off, p.p0.y+(1-u)*1.6-cc*1.2, p.p0.z+p.n.z*off);
+    p.m.rotation.x=p.front?cc*0.25:0;
+  }
+});
+
+/* STEP 5: windows, roof, metal */
+const fin=[];
+for(let f=0;f<NF;f++){
+  const y=Y0+f*FH+FH*0.52;
+  const wf=box(W-3.2,1.45,0.14,mat.glass); wf.position.set(BX,y,Z1+0.33); scene.add(wf); fin.push({m:wf,ax:'x',a:f*0.1,b:f*0.1+0.22,front:true,p0:wf.position.clone()});
+  const wr=box(0.14,1.45,D-3.2,mat.glass); wr.position.set(X1+0.33,y,0); scene.add(wr); fin.push({m:wr,ax:'z',a:f*0.1+0.04,b:f*0.1+0.26});
+  const wb=box(W-3.2,1.45,0.14,mat.glass); wb.position.set(BX,y,Z0-0.33); scene.add(wb); fin.push({m:wb,ax:'x',a:f*0.1,b:f*0.1+0.22});
+}
+[[BX,Z1+0.16,W+0.6,0.3,'x'],[BX,Z0-0.16,W+0.6,0.3,'x'],[X1+0.16,0,0.3,D,'z'],[X0-0.16,0,0.3,D,'z']].forEach(q=>{
+  const pp=box(q[2],1.2,q[3],mat.panel,true); pp.position.set(q[0],H+0.32,q[1]); scene.add(pp); fin.push({m:pp,ax:'y',a:0.36,b:0.52});
+});
+[[BX,Z1+0.36,W+0.8,0.1,'x'],[X1+0.36,0,0.1,D+0.8,'z']].forEach(q=>{
+  const bd=box(q[2],0.5,q[3],mat.blue); bd.position.set(q[0],H+0.85,q[1]); scene.add(bd); fin.push({m:bd,ax:q[4],a:0.5,b:0.68});
+  const bi=box(q[2],0.16,q[3],mat.indigo); bi.position.set(q[0],H+0.42,q[1]); scene.add(bi); fin.push({m:bi,ax:q[4],a:0.54,b:0.72});
+});
+{ const rm=box(W-0.4,0.12,D-0.4,mat.roof); rm.position.set(BX,H+0.38,0); scene.add(rm); fin.push({m:rm,ax:'xz',a:0.3,b:0.45});
+  const ar=box(AX1-AX0+0.8,0.22,AZ1-AZ0+0.8,mat.metal); ar.position.set((AX0+AX1)/2,0.5+AH+0.42,(AZ0+AZ1)/2); scene.add(ar); fin.push({m:ar,ax:'x',a:0.42,b:0.6});
+  const awf=box(AX1-AX0-3,1.4,0.14,mat.glass); awf.position.set((AX0+AX1)/2-0.8,3.3,AZ1+0.33); scene.add(awf); fin.push({m:awf,ax:'x',a:0.12,b:0.3});
+  const can=box(5.6,0.28,2.6,mat.metal); can.position.set(AX0+3.4,4.4,AZ1+1.45); scene.add(can); fin.push({m:can,ax:'x',a:0.62,b:0.78});
+  [AX0+1,AX0+5.8].forEach(x=>{ const po=box(0.18,3.8,0.18,mat.metal,true); po.position.set(x,0.5,AZ1+2.6); scene.add(po); fin.push({m:po,ax:'y',a:0.66,b:0.8}); });
+  const dr=box(2.4,3.1,0.12,mat.glass,true); dr.position.set(AX0+3.4,0.5,AZ1+0.33); scene.add(dr); fin.push({m:dr,ax:'y',a:0.7,b:0.84});
+  for(let i=0;i<6;i++){ const lv=box(0.12,0.16,5.2,mat.metal); lv.position.set(X1+0.4,Y0+0.9+i*0.42,-4.6); scene.add(lv); fin.push({m:lv,ax:'z',a:0.74+i*0.015,b:0.86+i*0.015}); }
+}
+add(P=>{
+  const t=sp(P,4), c=cutAmt(P);
+  for(const o of fin){
+    const u=eo(seg(t,o.a,o.b)); const cc=o.front?c:0;
+    o.m.visible=u>0.01&&cc<0.97; if(!o.m.visible) continue;
+    const s=Math.max(u,.01);
+    o.m.scale.set(o.ax.includes('x')?s:1,o.ax==='y'?s:1,o.ax.includes('z')?s:1);
+    if(o.front){ o.m.position.set(o.p0.x,o.p0.y-cc*1.2,o.p0.z+cc*6); }
+  }
+});
+
+/* STEP 6: cleanroom interior, ducts, AHU, airflow */
+const inner=[]; const rooms=[];
+const edgeMat=new THREE.LineBasicMaterial({color:'#1B7BC4',transparent:true,opacity:0});
+for(let f=0;f<NF;f++){
+  const y=Y0+f*FH+0.32, rh=FH-1.35;
+  const nR=4, rw=W/nR;
+  for(let r=0;r<nR;r++){
+    const cx=X0+rw*(r+.5), cz=2.6, rd=9.4, ww=rw-0.7;
+    const g=new THREE.BoxGeometry(ww,rh,rd).translate(0,rh/2,0);
+    const m=new THREE.Mesh(g,mat.room); m.position.set(cx,y,cz); m.renderOrder=2; scene.add(m);
+    const e=new THREE.LineSegments(new THREE.EdgesGeometry(g),edgeMat); e.position.copy(m.position); scene.add(e);
+    const hp=box(ww*0.7,0.08,rd*0.6,mat.hepa); hp.position.set(cx,y+rh-0.05,cz); scene.add(hp);
+    const eq=box(ww*0.42,1.3,2.2,mat.equip,true); eq.position.set(cx+(r%2?0.6:-0.6),y,cz+1.2); scene.add(eq);
+    rooms.push({cx,cz,ww,rd,y,rh});
+    inner.push({m,a:0.18+f*0.05,b:0.4+f*0.05,ax:'y'},{m:e,a:0.18+f*0.05,b:0.4+f*0.05,ax:'y'},{m:hp,a:0.34+f*0.04,b:0.5+f*0.04,ax:'xz'},{m:eq,a:0.3+f*0.04,b:0.48+f*0.04,ax:'y'});
+  }
+  const du=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.42,W-1.2,16).rotateZ(Math.PI/2),mat.duct); du.castShadow=true; du.position.set(BX,Y0+f*FH+FH-0.55,4.2); scene.add(du);
+  inner.push({m:du,a:0.3+f*0.04,b:0.52+f*0.04,ax:'x'});
+  for(let r=0;r<nR;r++){ const br=box(0.5,0.42,6.2,mat.duct); br.position.set(X0+rw*(r+.5),Y0+f*FH+FH-0.6,1.2); scene.add(br); inner.push({m:br,a:0.4+f*0.04,b:0.56+f*0.04,ax:'z'}); }
+}
+const ahus=[];
+[[BX-5.5,-3.2],[BX+5,-3.2]].forEach((p,i)=>{
+  const g=new THREE.Group(); g.position.set(p[0],H+0.42,p[1]); scene.add(g);
+  const b=box(7,2.6,3.4,mat.ahu,true); g.add(b);
+  for(let k=0;k<3;k++){ const fn=new THREE.Mesh(new THREE.CylinderGeometry(0.75,0.75,0.25,20),mat.fan); fn.position.set(-2.2+k*2.2,2.72,0); g.add(fn); }
+  const st=box(7.2,0.25,0.25,mat.blue); st.position.set(0,2.0,1.72); g.add(st);
+  const rs=box(1.3,2.5,1.3,mat.duct,true); rs.position.set(0,-2.3,2.6); g.add(rs);
+  inner.push({m:g,a:0.26+i*0.05,b:0.46+i*0.05,ax:'y',keep:1});
+  ahus.push(g);
+});
+add(P=>{
+  const t=sp(P,5);
+  const done=P>=S0+6*SL;
+  edgeMat.opacity=0.85;
+  for(const o of inner){
+    const u=done?1:eo(seg(t,o.a,o.b));
+    o.m.visible=u>0.01; if(!o.m.visible) continue;
+    const s=Math.max(u,.01);
+    o.m.scale.set(o.ax.includes('x')?s:1,o.ax==='y'?s:1,o.ax.includes('z')?s:1);
+  }
+});
+const airN=MOB?220:640, airPos=new Float32Array(airN*3), airSeed=[];
+for(let i=0;i<airN;i++){ const r=rooms[i%rooms.length]; airSeed.push([r.cx+(rand()-.5)*r.ww*0.7, r.cz+(rand()-.5)*r.rd*0.6+0.6, r.y, r.rh, rand()]); }
+const airGeo=new THREE.BufferGeometry(); airGeo.setAttribute('position',new THREE.BufferAttribute(airPos,3));
+const airMat=new THREE.PointsMaterial({color:'#1677d6',size:MOB?0.55:0.62,transparent:true,opacity:0,depthWrite:false});
+const air=new THREE.Points(airGeo,airMat); air.renderOrder=3; scene.add(air);
+add((P,time)=>{
+  const o=seg(sp(P,5),0.5,0.68)*(1-seg(sp(P,6),0.0,0.18));
+  airMat.opacity=o*0.9; air.visible=o>0.01;
+  if(air.visible){ for(let i=0;i<airN;i++){ const s=airSeed[i]; const f=(time*0.32+s[4])%1; airPos[i*3]=s[0]; airPos[i*3+1]=s[2]+s[3]*(1-f)-0.1; airPos[i*3+2]=s[1]; } airGeo.attributes.position.needsUpdate=true; }
+});
+
+/* STEP 7: maintenance pulses, landscape */
+const trees=[];
+[[-26,12],[-22,15],[-14,14],[-6,15],[6,15],[14,15],[22,12],[24,4],[24,-6],[-28,-4],[-28,6],[22,-16],[-20,-16],[-8,-16]].forEach((p,i)=>{
+  const g=new THREE.Group(); g.position.set(p[0],0,p[1]); scene.add(g);
+  const tr=new THREE.Mesh(new THREE.CylinderGeometry(0.16,0.22,1.6,6),mat.trunk); tr.position.y=0.8; tr.castShadow=true; g.add(tr);
+  const lf=new THREE.Mesh(new THREE.IcosahedronGeometry(1.3+((i*7)%3)*0.25,1),mat.leaf); lf.position.y=2.4; lf.castShadow=true; g.add(lf);
+  trees.push(g);
+});
+add(P=>{ const t=sp(P,6); trees.forEach((g,i)=>{ const u=eo(seg(t,0.22+i*0.02,0.42+i*0.02)); g.visible=u>0.01; g.scale.setScalar(Math.max(u,.01)); }); });
+const ringGeo=new THREE.RingGeometry(0.75,1.0,48);
+const pulses=[];
+const tagHost=document.getElementById('tags');
+[
+ {p:[BX-5.5,H+3.6,-3.2],l:'공조설비 점검',c:''},
+ {p:[BX+4,Y0+FH*1.5,Z1+0.6],l:'GMP 시설 유지보수',c:'blue'},
+ {p:[X1+0.6,Y0+FH*2.4,2],l:'에너지 절감 V/E',c:''},
+].forEach((q,i)=>{
+  const g=new THREE.Group(); g.position.set(...q.p); scene.add(g);
+  const rings=[0,1].map(k=>{ const m=new THREE.Mesh(ringGeo,new THREE.MeshBasicMaterial({color:'#1B7BC4',transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false})); g.add(m); return m; });
+  const dot=new THREE.Mesh(new THREE.SphereGeometry(0.38,16,12),new THREE.MeshBasicMaterial({color:'#2B3990',transparent:true,opacity:0})); g.add(dot);
+  const el=document.createElement('div'); el.className='tag '+q.c; el.textContent=q.l; tagHost.appendChild(el);
+  pulses.push({g,rings,dot,el,ph:i*0.33,v:new THREE.Vector3(...q.p)});
+});
+add((P,time)=>{
+  const o=seg(sp(P,6),0.32,0.5);
+  for(const p of pulses){
+    p.g.visible=o>0.01;
+    p.g.quaternion.copy(camera.quaternion);
+    p.rings.forEach((r,k)=>{ const f=(time*0.55+p.ph+k*0.5)%1; r.scale.setScalar(0.6+f*2.4); r.material.opacity=o*(1-f)*0.9; });
+    p.dot.material.opacity=o;
+    p.el.style.opacity=o;
+  }
+});
+
+/* camera path */
+const KF=[ // p, az, el, R, tx, ty
+ [0.00, .95,.50,80,-3,3.5],
+ [0.05, .92,.52,78,-3,3.5],
+ [0.175,.86,.56,76,-3,3],
+ [0.30, .80,.62,74,-2,2.5],
+ [0.425,.78,.50,78,-2,6],
+ [0.55, .84,.46,78,-2,6.5],
+ [0.675,.92,.42,76,-2,7],
+ [0.80,1.10,.36,70,0,7.5],
+ [0.925,.86,.42,80,-3,6],
+ [1.00, .52,.40,82,-3,6],
+];
+const sm=t=>t*t*(3-2*t);
+function camAt(P){
+  let i=0; while(i<KF.length-2&&P>KF[i+1][0]) i++;
+  const a=KF[i], b=KF[i+1], u=sm(seg(P,a[0],b[0]));
+  return a.map((v,k)=>v+(b[k]-v)*u);
+}
+let rScale=1, offX=0;
+function resize(){
+  const w=host.clientWidth, h=host.clientHeight;
+  renderer.setSize(w,h,false);
+  camera.aspect=w/h;
+  const asp=w/h;
+  rScale=Math.max(1.16,1.5/asp);
+  if(w>980){ offX=-w*0.11; camera.setViewOffset(w,h,offX,-h*0.02,w,h); }
+  else if(w>768){ offX=-w*0.08; camera.setViewOffset(w,h,offX,0,w,h); }
+  else { camera.clearViewOffset(); }
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize',resize); resize();
+
+let P=0, target=0; const clock=new THREE.Clock();
+const getTarget=()=>clamp((scrollY-build.offsetTop)/scrollRange());
+target=P=getTarget();
+const tv=new THREE.Vector3();
+function loop(){
+  const time=clock.getElapsedTime();
+  target=getTarget();
+  P+= (target-P)*0.085; if(Math.abs(target-P)<1e-5) P=target;
+  for(const f of anims) f(P,time);
+  const c=camAt(P);
+  const R=c[3]*rScale;
+  camera.position.set(c[4]+R*Math.cos(c[2])*Math.cos(c[1]), c[5]+R*Math.sin(c[2]), R*Math.cos(c[2])*Math.sin(c[1]));
+  camera.lookAt(c[4],c[5],0);
+  camera.updateMatrixWorld();
+  renderer.render(scene,camera);
+  const w=host.clientWidth,h=host.clientHeight;
+  for(const p of pulses){ if(p.el.style.opacity>0.01){ tv.copy(p.v).project(camera); p.el.style.left=((tv.x*.5+.5)*w)+'px'; p.el.style.top=((-tv.y*.5+.5)*h-18)+'px'; } }
+  updateUI(P);
+  requestAnimationFrame(loop);
+}
+window.__dbg={get P(){return P;},jump(p){P=target=p;}};
+requestAnimationFrame(loop);
+} else {
+  addEventListener('scroll',()=>{ const P=clamp((scrollY-build.offsetTop)/(build.offsetHeight-innerHeight)); updateUI(P); },{passive:true});
+  updateUI(0);
+}
+</script>
+</body>
+</html>
