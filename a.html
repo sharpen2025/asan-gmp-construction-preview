@@ -499,5 +499,55 @@ addEventListener('scroll',()=>hd.classList.toggle('scrolled',scrollY>10),{passiv
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 </script>
+
+<!-- mockup switcher -->
+<style>
+#mswitch{position:fixed;right:18px;bottom:18px;z-index:9999;font-family:"Pretendard Variable",Pretendard,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+#mswitch .ms-bar{display:flex;align-items:center;height:40px;background:rgba(14,26,56,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);border-radius:999px;box-shadow:0 10px 28px -10px rgba(5,12,30,.55);overflow:hidden}
+#mswitch a,#mswitch button{font:inherit;color:#fff;text-decoration:none;background:none;border:0;cursor:pointer}
+#mswitch .ms-arw{width:34px;height:40px;display:flex;align-items:center;justify-content:center;opacity:.75;transition:opacity .2s,background .2s}
+#mswitch .ms-arw:hover{opacity:1;background:rgba(255,255,255,.08)}
+#mswitch .ms-arw svg{width:14px;height:14px}
+#mswitch .ms-cur{height:40px;padding:0 12px;display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;letter-spacing:-.01em;border-left:1px solid rgba(255,255,255,.12);border-right:1px solid rgba(255,255,255,.12);white-space:nowrap}
+#mswitch .ms-cur i{font-style:normal;font-size:11px;font-weight:700;background:linear-gradient(135deg,#1B7BC4,#2B3990);border-radius:5px;padding:2px 6px}
+#mswitch .ms-cur svg{width:10px;height:10px;opacity:.7;transition:transform .2s}
+#mswitch.open .ms-cur svg{transform:rotate(180deg)}
+#mswitch .ms-menu{position:absolute;right:0;bottom:50px;min-width:236px;background:#fff;border:1px solid #e1e6ef;border-radius:14px;box-shadow:0 18px 44px -14px rgba(10,22,52,.35);padding:8px;opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .18s,transform .18s}
+#mswitch.open .ms-menu{opacity:1;transform:none;pointer-events:auto}
+#mswitch .ms-menu p{font-size:11px;font-weight:700;letter-spacing:.12em;color:#8a93a8;padding:6px 10px 6px}
+#mswitch .ms-menu a{display:flex;align-items:center;gap:10px;color:#16284e;padding:9px 10px;border-radius:9px;font-size:13.5px}
+#mswitch .ms-menu a:hover{background:#f1f4f9}
+#mswitch .ms-menu a b{flex:none;min-width:34px;text-align:center;font-size:11px;font-weight:700;color:#2B3990;background:#eaf0f8;border-radius:5px;padding:2px 6px}
+#mswitch .ms-menu a.on{background:#eef3fb}
+#mswitch .ms-menu a.on b{color:#fff;background:linear-gradient(135deg,#1B7BC4,#2B3990)}
+#mswitch .ms-menu hr{border:0;border-top:1px solid #eef1f6;margin:6px 4px}
+@media(max-width:600px){#mswitch{right:12px;bottom:12px}#mswitch .ms-cur span{display:none}}
+</style>
+<div id="mswitch" aria-label="시안 이동">
+  <div class="ms-menu" role="menu"></div>
+  <div class="ms-bar">
+    <a class="ms-arw" id="msPrev" aria-label="이전 시안"><svg viewBox="0 0 16 16" fill="none"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.8"/></svg></a>
+    <button class="ms-cur" id="msCur" aria-haspopup="true"></button>
+    <a class="ms-arw" id="msNext" aria-label="다음 시안"><svg viewBox="0 0 16 16" fill="none"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.8"/></svg></a>
+  </div>
+</div>
+<script>
+(function(){
+  var L=[['a.html','A','GMP 스페셜리스트형'],['a2.html','A-2','풀비주얼형'],['b.html','B','신뢰의 코퍼레이트형'],['c.html','C','비주얼 임팩트형'],['d.html','D','스크롤 시공 과정형']];
+  var file=(location.pathname.split('/').pop()||'index.html');
+  var idx=-1; for(var k=0;k<L.length;k++){ if(L[k][0]===file) idx=k; }
+  var w=document.getElementById('mswitch'), menu=w.querySelector('.ms-menu');
+  var h='<p>시안 이동</p>'+L.map(function(x,k){return '<a href="'+x[0]+'"'+(k===idx?' class="on"':'')+'><b>'+x[1]+'</b>'+x[2]+'</a>';}).join('')+'<hr><a href="./"><b>≡</b>전체 시안 목록</a>';
+  menu.innerHTML=h;
+  var cur=document.getElementById('msCur');
+  cur.innerHTML=(idx>=0?'<i>'+L[idx][1]+'</i><span>'+L[idx][2]+'</span>':'<span>시안 선택</span>')+'<svg viewBox="0 0 10 10" fill="none"><path d="m2 6.5 3-3 3 3" stroke="currentColor" stroke-width="1.6"/></svg>';
+  var p=idx<0?L.length-1:(idx-1+L.length)%L.length, n=idx<0?0:(idx+1)%L.length;
+  var pv=document.getElementById('msPrev'), nx=document.getElementById('msNext');
+  pv.href=L[p][0]; pv.title='이전: 시안 '+L[p][1]; nx.href=L[n][0]; nx.title='다음: 시안 '+L[n][1];
+  cur.addEventListener('click',function(e){e.stopPropagation();w.classList.toggle('open');});
+  document.addEventListener('click',function(e){ if(!w.contains(e.target)) w.classList.remove('open'); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape') w.classList.remove('open'); });
+})();
+</script>
 </body>
 </html>
