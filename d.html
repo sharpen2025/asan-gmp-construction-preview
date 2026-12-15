@@ -215,6 +215,62 @@ footer{background:#0F1B36;color:#9AA6BD;font-size:14px}
   .ft-b{flex-direction:column;gap:10px}
   .ft-b a{margin:0 16px 0 0}
 }
+
+/* ===== dark theme ===== */
+:root{--dk:#0A1224;--dk2:#0E1830;--dline:rgba(255,255,255,.1);--dsub:#9AA6BD}
+body{background:var(--dk);color:#E6ECF5}
+.eyebrow{color:#5AAEEA}
+header{background:rgba(10,18,36,.72);border-bottom:1px solid rgba(255,255,255,.08)}
+nav a{color:#E6ECF5}
+nav a:hover{color:#8EC5F0}
+.tel span{color:#7D89A3}
+.tel b{color:#fff}
+.burger{background:transparent;border-color:rgba(255,255,255,.25)}
+.burger i{background:#fff;box-shadow:0 5px 0 #fff,0 -5px 0 #fff}
+#build,.stage{background:var(--dk)}
+.stage::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(ellipse at 62% 55%,rgba(27,123,196,0) 40%,rgba(10,18,36,.55) 100%)}
+.fallback::after{background:linear-gradient(90deg,rgba(10,18,36,.96) 0%,rgba(10,18,36,.75) 40%,rgba(10,18,36,0) 70%)}
+.intro h1{color:#fff}
+.intro h1 em{background:linear-gradient(90deg,#5AAEEA,#8E9BFF);-webkit-background-clip:text;background-clip:text}
+.intro p{color:var(--dsub)}
+.intro .facts span{color:#DCE4F2;background:rgba(255,255,255,.06);border-color:var(--dline)}
+.hint{color:#7D89A3}
+.mouse{border-color:#56637E}
+.pno b{background:linear-gradient(120deg,#5AAEEA,#7C8BFF);-webkit-background-clip:text;background-clip:text}
+.pno span{color:#56637E}
+.pstep{color:#5AAEEA}
+.ptitle{color:#fff}
+.pdesc{color:var(--dsub)}
+.badges span{color:#9CCBF2;background:rgba(27,123,196,.16)}
+.work{background:rgba(255,255,255,.05);border-color:var(--dline)}
+.work i{background:linear-gradient(135deg,#1B7BC4,#2B3990)}
+.work b{color:#fff}
+.work small{color:var(--dsub)}
+.wlabel{color:#6F7C96}
+.steps li{color:#6F7C96}
+.steps li i{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.2);color:#7D89A3}
+.steps li.done i{border-color:#5AAEEA;color:#8EC5F0}
+.steps li.on,.steps li:hover{color:#fff}
+.prog{background:rgba(255,255,255,.08)}
+.note{color:#56637E}
+.tag{background:#1C2B4D;border:1px solid rgba(255,255,255,.18)}
+.tag::after{border-top-color:#1C2B4D}
+.summary{background:var(--dk2)}
+.summary h2{color:#fff}
+.summary h2 em{background:linear-gradient(90deg,#5AAEEA,#8E9BFF);-webkit-background-clip:text;background-clip:text}
+.chain span{color:#DCE4F2;background:rgba(255,255,255,.05);border-color:var(--dline)}
+.chain svg{color:#56637E}
+.nums{border-top-color:var(--dline)}
+.nums div+div{border-left-color:var(--dline)}
+.nums b{color:#fff}
+.nums b sup{color:#5AAEEA}
+.nums span{color:var(--dsub)}
+.photos{background:var(--dk2)}
+.ph-head h3{color:#fff}
+.ph-head p{color:var(--dsub)}
+.ph figure{background:#16223D}
+footer{background:#070D1B}
+@media (max-width:768px){.stage{background:var(--dk)}}
 </style>
 </head>
 <body>
@@ -222,8 +278,8 @@ footer{background:#0F1B36;color:#9AA6BD;font-size:14px}
 <header>
   <div class="hd">
     <a href="#" class="logo" aria-label="(주)현대이앤씨 홈">
-      <img class="mark" src="assets/logo-color.png" alt="HD ENC">
-      <img class="kname" src="assets/name-color.png" alt="(주)현대이앤씨">
+      <img class="mark" src="assets/logo-white.png" alt="HD ENC">
+      <img class="kname" src="assets/name-white.png" alt="(주)현대이앤씨">
     </a>
     <nav><ul>
       <li><a href="#">회사소개</a></li>
@@ -402,40 +458,41 @@ renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure=1.08;
+renderer.toneMappingExposure=1.0;
 host.appendChild(renderer.domElement);
 
-const BG=new THREE.Color(MOB?'#f2f5f9':'#eef2f7');
+const BG=new THREE.Color('#0A1224');
 const scene=new THREE.Scene();
 scene.background=BG;
-scene.fog=new THREE.Fog(BG,120,260);
+scene.fog=new THREE.Fog(BG,110,240);
 const camera=new THREE.PerspectiveCamera(28,1,1,600);
 
-scene.add(new THREE.HemisphereLight('#ffffff','#d5dde8',1.9));
-const sun=new THREE.DirectionalLight('#ffffff',2.6);
+scene.add(new THREE.HemisphereLight('#c9dcff','#0A1224',1.35));
+const sun=new THREE.DirectionalLight('#f4f8ff',2.7);
 sun.position.set(38,62,30); sun.castShadow=true;
 sun.shadow.mapSize.set(MOB?1024:2048,MOB?1024:2048);
 Object.assign(sun.shadow.camera,{left:-48,right:48,top:48,bottom:-48,near:1,far:180});
 sun.shadow.bias=-0.0004; sun.shadow.normalBias=0.03;
 scene.add(sun);
-const fill=new THREE.DirectionalLight('#dbe8ff',0.7); fill.position.set(-40,25,-20); scene.add(fill);
+const fill=new THREE.DirectionalLight('#5b8fff',1.1); fill.position.set(-40,25,-20); scene.add(fill);
+const rim=new THREE.DirectionalLight('#3d7cff',1.4); rim.position.set(-30,30,-60); scene.add(rim);
 
 const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.7,metalness:0},o));
 const mat={
-  ground:M('#f3f6fa',{roughness:1}), pad:M('#e9eef4',{roughness:1}),
+  ground:M('#0B1325',{roughness:1}), pad:M('#111B32',{roughness:1}),
   oldA:M('#cfc8bb',{roughness:.95}), oldB:M('#c6bfb2',{roughness:.95}), oldR:M('#a9a49b',{roughness:.9}), oldW:M('#56606f',{roughness:.5}),
   earth:M('#bcae99',{roughness:1}), earthD:M('#a89a85',{roughness:1}),
-  conc:M('#cfd4da',{roughness:.85}), steel:M('#33425f',{roughness:.45,metalness:.45}),
+  conc:M('#cfd4da',{roughness:.85}), steel:M('#6F84AA',{roughness:.4,metalness:.5}),
   panel:M('#f8f9fb',{roughness:.5}), panelB:M('#eef1f5',{roughness:.5}),
-  glass:M('#3f6fae',{roughness:.12,metalness:.35,transparent:true,opacity:.92}),
+  glass:M('#3f6fae',{roughness:.12,metalness:.35,transparent:true,opacity:.95,emissive:'#2a62c4',emissiveIntensity:.55}),
   blue:M('#1B7BC4',{roughness:.4}), indigo:M('#2B3990',{roughness:.4}),
   metal:M('#8794a8',{roughness:.35,metalness:.6}), roof:M('#d8dde5',{roughness:.8}),
-  room:new THREE.MeshStandardMaterial({color:'#d3e8ff',roughness:.25,transparent:true,opacity:.72,depthWrite:false}),
-  hepa:M('#cfe6ff',{emissive:'#7fbfff',emissiveIntensity:.35}),
+  room:new THREE.MeshStandardMaterial({color:'#9cc8ff',roughness:.25,transparent:true,opacity:.6,depthWrite:false,emissive:'#3f8cff',emissiveIntensity:.35}),
+  hepa:M('#cfe6ff',{emissive:'#7fbfff',emissiveIntensity:1.1}),
   duct:M('#9fb3cc',{roughness:.3,metalness:.6}), ahu:M('#e3e8ee',{roughness:.45}), fan:M('#4a5872',{roughness:.5,metalness:.4}),
   equip:M('#c4ccd7',{roughness:.3,metalness:.5}),
   crane:M('#1B7BC4',{roughness:.5,metalness:.2}), craneD:M('#2B3990',{roughness:.5}),
-  leaf:M('#b9d6c2',{roughness:.9}), trunk:M('#9a8f84',{roughness:.9}),
+  leaf:M('#6E9C86',{roughness:.9}), trunk:M('#9a8f84',{roughness:.9}),
 };
 const geoCache={};
 function box(w,h,d,m,base=false){
@@ -454,10 +511,10 @@ const AX0=X0-9.5, AX1=X0, AZ0=-8, AZ1=2, AH=5.2;
 /* ground */
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(700,700),mat.ground); ground.rotation.x=-Math.PI/2; ground.receiveShadow=true; scene.add(ground);
 const pad=new THREE.Mesh(new THREE.PlaneGeometry(58,40),mat.pad); pad.rotation.x=-Math.PI/2; pad.position.set(-3,0.01,0); pad.receiveShadow=true; scene.add(pad);
-const grid=new THREE.GridHelper(58,29,'#c3cddb','#d2dae5'); grid.scale.z=40/58; grid.position.set(-3,0.02,0);
+const grid=new THREE.GridHelper(58,29,'#2E4470','#22345A'); grid.scale.z=40/58; grid.position.set(-3,0.02,0);
 grid.material.transparent=true; grid.material.opacity=.55; scene.add(grid);
 { const g=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-32,0.03,-20),new THREE.Vector3(26,0.03,-20),new THREE.Vector3(26,0.03,20),new THREE.Vector3(-32,0.03,20),new THREE.Vector3(-32,0.03,-20)]);
-  scene.add(new THREE.Line(g,new THREE.LineBasicMaterial({color:'#9fb0c8'}))); }
+  scene.add(new THREE.Line(g,new THREE.LineBasicMaterial({color:'#3E66A8'}))); }
 
 /* STEP 1: old structure + scaffold */
 const oldG=new THREE.Group(); scene.add(oldG);
@@ -823,7 +880,7 @@ requestAnimationFrame(loop);
 </div>
 <script>
 (function(){
-  var L=[['a.html','A','GMP 스페셜리스트형'],['a2.html','A-2','풀비주얼형'],['b.html','B','신뢰의 코퍼레이트형'],['c.html','C','비주얼 임팩트형'],['d.html','D','스크롤 시공 과정형']];
+  var L=[['a2.html','A-2','풀비주얼형'],['b.html','B','신뢰의 코퍼레이트형'],['c.html','C','비주얼 임팩트형'],['d.html','D','스크롤 시공 과정형']];
   var file=(location.pathname.split('/').pop()||'index.html');
   var idx=-1; for(var k=0;k<L.length;k++){ if(L[k][0]===file) idx=k; }
   var w=document.getElementById('mswitch'), menu=w.querySelector('.ms-menu');
