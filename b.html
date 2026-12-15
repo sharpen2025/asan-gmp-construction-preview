@@ -52,7 +52,7 @@ nav.gnb .sub a:hover{background:var(--bg-blue);color:var(--indigo)}
 .menu-btn{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:#fff;align-items:center;justify-content:center}
 
 /* ---------- hero ---------- */
-.hero{position:relative;height:640px;overflow:hidden;background:var(--navy-950)}
+.hero{position:relative;height:clamp(680px,calc(100vh - 110px),860px);overflow:hidden;background:var(--navy-950)}
 .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
 .slide.on{opacity:1}
 .slide .bg{position:absolute;inset:-12px;background-size:cover;background-position:center;filter:blur(1.2px) saturate(.9);transform:scale(1.04);transition:transform 7s linear}
@@ -256,7 +256,7 @@ footer .copy{margin-top:10px;font-size:13px;color:#6f7d9c}
   header.main .wrap{height:66px}
   .brand img.mark{height:36px}
   .brand .nm strong{font-size:16px}
-  .hero{height:600px}
+  .hero{height:clamp(640px,calc(100svh - 150px),720px)}
   .hero-in{padding-bottom:110px;justify-content:center}
   .hero h1{font-size:34px}
   .hero p.lead{font-size:15.5px}
