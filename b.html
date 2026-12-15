@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>(주)현대이앤씨 | 시안 B · 신뢰의 코퍼레이트</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --navy-950:#071634; --navy-900:#0b1f45; --navy-800:#12285a; --indigo:#2B3990; --blue:#1B7BC4; --blue-2:#3D7CC9;
+  --ink:#1a2233; --ink-2:#4a5468; --ink-3:#7a8396; --line:#e2e6ee; --bg-soft:#f4f6fa; --bg-blue:#eef3fb;
+  --wrap:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;word-break:keep-all;line-height:1.6}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+ul,ol{list-style:none}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 32px}
+
+/* ---------- utility bar ---------- */
+.util{background:var(--navy-950);color:#b9c3d8;font-size:13px}
+.util .wrap{display:flex;justify-content:space-between;align-items:center;height:40px}
+.util-l{display:flex;gap:22px}
+.util-l span b{color:#fff;font-weight:600;margin-left:6px}
+.util-r{display:flex;align-items:center;gap:16px}
+.util-r a.dl{display:inline-flex;align-items:center;gap:6px;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:4px 12px;border-radius:999px;font-size:12.5px}
+.util-r a.dl:hover{background:var(--blue)}
+
+/* ---------- header ---------- */
+header.main{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+header.main .wrap{display:flex;align-items:center;justify-content:space-between;height:84px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img.mark{height:44px;width:auto}
+.brand .nm{display:flex;flex-direction:column;line-height:1.15}
+.brand .nm strong{font-size:19px;letter-spacing:-.02em;color:var(--navy-900)}
+.brand .nm small{font-size:11px;letter-spacing:.18em;color:var(--ink-3);font-weight:600}
+nav.gnb>ul{display:flex;gap:6px}
+nav.gnb>ul>li{position:relative}
+nav.gnb>ul>li>a{display:block;padding:30px 22px;font-size:16.5px;font-weight:600;color:var(--ink)}
+nav.gnb>ul>li:hover>a{color:var(--indigo)}
+nav.gnb .sub{position:absolute;left:50%;top:100%;transform:translate(-50%,6px);min-width:168px;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 34px rgba(11,31,69,.12);padding:10px;opacity:0;visibility:hidden;transition:.2s}
+nav.gnb>ul>li:hover .sub{opacity:1;visibility:visible;transform:translate(-50%,0)}
+nav.gnb .sub a{display:block;padding:9px 14px;border-radius:6px;font-size:14.5px;color:var(--ink-2);white-space:nowrap}
+nav.gnb .sub a:hover{background:var(--bg-blue);color:var(--indigo)}
+.hd-cta{display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:8px;font-weight:600;font-size:15px;padding:12px 20px;transition:.2s}
+.btn-navy{background:var(--indigo);color:#fff}
+.btn-navy:hover{background:var(--navy-900)}
+.menu-btn{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:8px;background:#fff;align-items:center;justify-content:center}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:640px;overflow:hidden;background:var(--navy-950)}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.slide.on{opacity:1}
+.slide .bg{position:absolute;inset:-12px;background-size:cover;background-position:center;filter:blur(1.2px) saturate(.9);transform:scale(1.04);transition:transform 7s linear}
+.slide.on .bg{transform:scale(1.1)}
+.hero::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(7,22,52,.92) 0%,rgba(11,31,69,.78) 38%,rgba(43,57,144,.35) 72%,rgba(27,123,196,.18) 100%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:2;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:5px 5px;mix-blend-mode:overlay}
+.hero-in{position:relative;z-index:3;height:100%;display:flex;flex-direction:column;justify-content:center;padding-bottom:90px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:#cfe0f6;font-size:14px;font-weight:600;letter-spacing:.2em}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px rgba(27,123,196,.3)}
+.hero h1{color:#fff;font-size:56px;line-height:1.22;letter-spacing:-.035em;font-weight:800;margin:22px 0 20px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#7fc0f2,#a9b6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{color:#d6deec;font-size:18px;max-width:600px}
+.hero-btns{display:flex;gap:12px;margin-top:36px}
+.btn-white{background:#fff;color:var(--navy-900)}
+.btn-white:hover{background:var(--bg-blue)}
+.btn-ghost{border:1px solid rgba(255,255,255,.45);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.hero-cap{position:absolute;right:32px;bottom:126px;z-index:3;color:#e8eef8;font-size:13.5px;display:flex;align-items:center;gap:10px;background:rgba(7,22,52,.55);border:1px solid rgba(255,255,255,.16);padding:8px 14px;border-radius:999px;backdrop-filter:blur(6px)}
+.hero-cap b{color:#fff;font-weight:700}
+.hero-ctrl{position:absolute;left:0;right:0;bottom:120px;z-index:3}
+.hero-ctrl .wrap{display:flex;align-items:center;gap:14px;color:#fff;font-size:14px;font-weight:600}
+.dots{display:flex;gap:8px}
+.dots button{width:30px;height:4px;border:0;border-radius:2px;background:rgba(255,255,255,.3);cursor:pointer;padding:0}
+.dots button.on{background:#fff;width:56px}
+.hero-ctrl .count{font-variant-numeric:tabular-nums;letter-spacing:.06em}
+.hero-ctrl .count span{opacity:.5}
+
+/* ---------- quick menu ---------- */
+.quick{position:relative;z-index:5;margin-top:-84px}
+.quick ul{display:grid;grid-template-columns:repeat(4,1fr);background:#fff;border-radius:14px;box-shadow:0 22px 50px rgba(11,31,69,.16);overflow:hidden}
+.quick li+li{border-left:1px solid var(--line)}
+.quick a{display:flex;align-items:center;gap:18px;padding:30px 30px;transition:.2s;height:100%}
+.quick a:hover{background:var(--bg-blue)}
+.quick .ic{flex:none;width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,var(--blue),var(--indigo));display:flex;align-items:center;justify-content:center}
+.quick .ic svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.quick strong{display:block;font-size:18px;color:var(--navy-900)}
+.quick small{display:block;font-size:13.5px;color:var(--ink-3);margin-top:2px}
+.quick li.hl a{background:var(--indigo)}
+.quick li.hl a:hover{background:var(--navy-900)}
+.quick li.hl .ic{background:rgba(255,255,255,.14)}
+.quick li.hl strong{color:#fff}
+.quick li.hl small{color:#c8d3ee}
+
+/* ---------- section common ---------- */
+section.sec{padding:110px 0}
+.sec-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin-bottom:46px}
+.sec-hd .kicker{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.16em;color:var(--blue);background:var(--bg-blue);padding:6px 12px;border-radius:999px}
+.sec-hd h2{font-size:38px;letter-spacing:-.03em;line-height:1.3;margin-top:14px;color:var(--navy-900)}
+.sec-hd p{color:var(--ink-2);font-size:16.5px;max-width:470px}
+.more{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;color:var(--indigo);border:1px solid #cdd6ea;padding:10px 18px;border-radius:999px;white-space:nowrap}
+.more:hover{background:var(--indigo);color:#fff;border-color:var(--indigo)}
+
+/* ---------- business ---------- */
+.biz{padding-top:120px}
+.biz-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.biz-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;transition:.25s;display:flex;flex-direction:column}
+.biz-card:hover{box-shadow:0 18px 40px rgba(11,31,69,.1);transform:translateY(-4px)}
+.biz-card .ph{position:relative;aspect-ratio:16/10;overflow:hidden}
+.biz-card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.biz-card:hover .ph img{transform:scale(1.05)}
+.biz-card .num{position:absolute;left:18px;top:18px;background:rgba(7,22,52,.75);color:#fff;font-weight:700;font-size:13px;letter-spacing:.1em;padding:6px 12px;border-radius:999px;backdrop-filter:blur(4px)}
+.biz-card .tx{padding:28px 28px 30px;flex:1;display:flex;flex-direction:column}
+.biz-card h3{font-size:23px;letter-spacing:-.02em;color:var(--navy-900)}
+.biz-card h3 small{display:block;font-size:12.5px;letter-spacing:.14em;color:var(--blue);font-weight:700;margin-bottom:6px}
+.biz-card ul{margin-top:18px;display:flex;flex-direction:column;gap:9px}
+.biz-card li{position:relative;padding-left:22px;color:var(--ink-2);font-size:15.5px}
+.biz-card li::before{content:"";position:absolute;left:2px;top:9px;width:10px;height:6px;border-left:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(-45deg)}
+
+/* ---------- works (tabs) ---------- */
+.works{background:var(--bg-soft)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:30px}
+.tabs button{font:inherit;font-size:15.5px;font-weight:600;color:var(--ink-2);background:#fff;border:1px solid var(--line);padding:12px 22px;border-radius:999px;cursor:pointer;transition:.2s;display:inline-flex;align-items:center;gap:8px}
+.tabs button .c{font-size:12.5px;color:var(--ink-3);background:var(--bg-soft);padding:1px 8px;border-radius:999px}
+.tabs button:hover{border-color:var(--indigo);color:var(--indigo)}
+.tabs button.on{background:var(--navy-900);border-color:var(--navy-900);color:#fff}
+.tabs button.on .c{background:rgba(255,255,255,.16);color:#fff}
+.panel{display:none}
+.panel.on{display:grid;animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.pgrid{grid-template-columns:1.35fr 1fr 1fr;grid-template-rows:auto auto;gap:20px}
+.wk{position:relative;border-radius:12px;overflow:hidden;background:#dfe5ef;min-height:250px}
+.wk img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.wk:hover img{transform:scale(1.05)}
+.wk .cap{position:absolute;left:0;right:0;bottom:0;padding:44px 22px 20px;background:linear-gradient(0deg,rgba(7,22,52,.9),rgba(7,22,52,0));color:#fff}
+.wk .cap .tg{display:inline-block;font-size:12px;font-weight:700;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);padding:3px 10px;border-radius:999px;margin-bottom:8px}
+.wk .cap strong{display:block;font-size:17px;line-height:1.4;letter-spacing:-.01em}
+.wk .cap small{display:block;font-size:13px;color:#c7d2e6;margin-top:4px}
+.wk.big{grid-row:span 2;min-height:520px}
+.wk.big .cap strong{font-size:21px}
+.wk.wide{grid-column:span 2}
+/* list card for tabs without photos */
+.listcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:30px 32px}
+.listcard h4{font-size:18px;color:var(--navy-900);display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.listcard h4 span{font-size:12.5px;font-weight:600;color:var(--ink-3)}
+.listcard p.note{font-size:13.5px;color:var(--ink-3);margin-bottom:16px}
+.listcard li{display:grid;grid-template-columns:64px 160px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line);font-size:15px;align-items:baseline}
+.listcard li .y{font-weight:700;color:var(--indigo);font-variant-numeric:tabular-nums}
+.listcard li .o{color:var(--ink-2);font-weight:600}
+.pub{grid-template-columns:1.4fr 1fr;gap:20px}
+.listcard.wide{grid-column:span 2}
+.listcard.mini{padding:24px 28px}
+.listcard.mini h4{margin-bottom:10px}
+.listcard.mini li{padding:11px 0;grid-template-columns:56px 130px 1fr}
+.pub-side{border-radius:12px;background:linear-gradient(150deg,var(--navy-900),var(--indigo));color:#fff;padding:34px 32px;display:flex;flex-direction:column;justify-content:space-between}
+.pub-side .big{font-size:60px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.pub-side .big small{font-size:20px;font-weight:600;margin-left:4px}
+.pub-side p{color:#cdd7ee;font-size:15px;margin-top:14px}
+.pub-side .orgs{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.pub-side .orgs span{font-size:13.5px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:5px 12px;border-radius:999px}
+.works-foot{margin-top:26px;display:flex;justify-content:space-between;align-items:center;color:var(--ink-3);font-size:14px}
+
+/* ---------- company band ---------- */
+.company{background:var(--navy-900);color:#fff;position:relative;overflow:hidden}
+.company::before{content:"";position:absolute;right:-180px;top:-220px;width:620px;height:620px;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(27,123,196,.55),rgba(43,57,144,.15) 60%,transparent 70%)}
+.company .wrap{position:relative}
+.company .sec-hd h2{color:#fff}
+.company .sec-hd .kicker{background:rgba(255,255,255,.1);color:#9fd0ff}
+.company .sec-hd p{color:#b9c5de}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid rgba(255,255,255,.14);border-radius:14px;overflow:hidden;margin-bottom:60px}
+.stat{padding:32px 30px;background:rgba(255,255,255,.03)}
+.stat+.stat{border-left:1px solid rgba(255,255,255,.14)}
+.stat .lb{font-size:14px;color:#a9b7d4;font-weight:600}
+.stat .v{font-size:46px;font-weight:800;letter-spacing:-.03em;margin-top:8px;line-height:1.1}
+.stat .v small{font-size:18px;font-weight:600;margin-left:4px;color:#cfd9ee}
+.stat .s{font-size:13px;color:#8e9cbb;margin-top:8px}
+.tl{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:0}
+.tl::before{content:"";position:absolute;left:0;right:0;top:27px;height:1px;background:rgba(255,255,255,.22)}
+.tl li{position:relative;padding-right:24px}
+.tl .yr{display:inline-flex;align-items:center;gap:10px;font-size:24px;font-weight:800;letter-spacing:-.01em;background:var(--navy-900);padding-right:14px;position:relative}
+.tl .yr::before{content:"";width:14px;height:14px;border-radius:50%;border:3px solid var(--blue);background:var(--navy-900);box-shadow:0 0 0 5px rgba(27,123,196,.18)}
+.tl li.now .yr::before{background:var(--blue)}
+.tl p{font-size:15px;color:#c3cde3;margin-top:16px;line-height:1.55}
+.tl p b{display:block;color:#fff;font-size:16px;margin-bottom:2px}
+
+/* ---------- bottom 3 cols ---------- */
+.cols{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:26px}
+.col{border:1px solid var(--line);border-radius:14px;padding:34px 32px;background:#fff;display:flex;flex-direction:column}
+.col h3{font-size:14px;letter-spacing:.14em;color:var(--blue);font-weight:700;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.col h3 a{font-size:13px;letter-spacing:0;color:var(--ink-3);font-weight:600}
+.col h3 a:hover{color:var(--indigo)}
+.greet .q{font-size:23px;line-height:1.45;font-weight:700;letter-spacing:-.02em;color:var(--navy-900)}
+.greet p{color:var(--ink-2);font-size:15px;margin-top:16px}
+.greet .sign{margin-top:auto;padding-top:24px;display:flex;align-items:center;gap:12px;font-size:14px;color:var(--ink-3)}
+.greet .sign b{font-size:18px;color:var(--ink);letter-spacing:.12em}
+.recent li{display:flex;gap:14px;padding:13px 0;border-top:1px solid var(--line);font-size:15px;align-items:flex-start}
+.recent li:first-child{border-top:0;padding-top:4px}
+.recent .tg{flex:none;font-size:12px;font-weight:700;padding:3px 9px;border-radius:6px;background:var(--bg-blue);color:var(--indigo);margin-top:2px}
+.recent .tg.g{background:#eef1f5;color:var(--ink-2)}
+.recent span.t{color:var(--ink)}
+.recent span.t small{display:block;color:var(--ink-3);font-size:13px}
+.map{border-radius:10px;overflow:hidden;position:relative;aspect-ratio:16/9;margin-bottom:18px}
+.map img{width:100%;height:100%;object-fit:cover}
+.map .pin{position:absolute;left:12px;bottom:12px;background:rgba(7,22,52,.8);color:#fff;font-size:12.5px;padding:5px 11px;border-radius:999px}
+.loc dl{display:grid;grid-template-columns:56px 1fr;gap:8px 10px;font-size:15px}
+.loc dt{color:var(--ink-3);font-weight:600}
+.loc dd{color:var(--ink)}
+.loc dd a{font-weight:700;color:var(--navy-900)}
+
+/* ---------- cta ---------- */
+.cta{padding:0 0 110px}
+.cta-box{border-radius:18px;background:linear-gradient(120deg,var(--indigo),var(--blue));color:#fff;display:flex;align-items:center;justify-content:space-between;gap:30px;padding:46px 56px;position:relative;overflow:hidden}
+.cta-box::after{content:"";position:absolute;right:-60px;top:-90px;width:300px;height:300px;border-radius:50%;border:40px solid rgba(255,255,255,.07)}
+.cta-box h2{font-size:30px;letter-spacing:-.03em;line-height:1.35}
+.cta-box p{color:#dbe6fb;margin-top:6px}
+.cta-box .act{display:flex;gap:12px;position:relative;z-index:1;flex-wrap:wrap}
+.cta-box .tel{font-size:28px;font-weight:800;letter-spacing:-.01em}
+
+/* ---------- footer ---------- */
+footer{background:var(--navy-950);color:#9aa7c2;font-size:14px}
+footer .top{display:flex;justify-content:space-between;align-items:center;padding:34px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+footer .flogo{display:flex;align-items:center;gap:14px}
+footer .flogo img.m{height:40px}
+footer .flogo img.n{height:20px;opacity:.95}
+footer .fmenu{display:flex;gap:26px}
+footer .fmenu a{color:#d4dbea;font-weight:600}
+footer .info{padding:28px 0 36px;line-height:1.9}
+footer .info span{margin-right:16px;white-space:nowrap}
+footer .info span b{color:#c7d0e2;font-weight:600;margin-right:6px}
+footer .copy{margin-top:10px;font-size:13px;color:#6f7d9c}
+
+/* ---------- responsive ---------- */
+@media (max-width:1100px){
+  nav.gnb,.hd-cta .btn{display:none}
+  .menu-btn{display:inline-flex}
+  .quick ul{grid-template-columns:repeat(2,1fr)}
+  .quick li:nth-child(3){border-left:0}
+  .quick li:nth-child(n+3){border-top:1px solid var(--line)}
+  .biz-grid{grid-template-columns:1fr 1fr}
+  .pgrid{grid-template-columns:1fr 1fr}
+  .wk.big{grid-row:auto;grid-column:span 2;min-height:380px}
+  .cols{grid-template-columns:1fr 1fr}
+  .cols .loc{grid-column:span 2}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat:nth-child(3){border-left:0}
+  .stat:nth-child(n+3){border-top:1px solid rgba(255,255,255,.14)}
+}
+@media (max-width:720px){
+  .wrap{padding:0 20px}
+  .util-l span:not(:first-child){display:none}
+  .util .wrap{height:36px;font-size:12px}
+  header.main .wrap{height:66px}
+  .brand img.mark{height:36px}
+  .brand .nm strong{font-size:16px}
+  .hero{height:600px}
+  .hero-in{padding-bottom:110px;justify-content:center}
+  .hero h1{font-size:34px}
+  .hero p.lead{font-size:15.5px}
+  .hero-btns{flex-wrap:wrap}
+  .hero-btns .btn{padding:11px 16px;font-size:14px}
+  .hero-cap{left:20px;right:auto;bottom:118px;font-size:12px}
+  .hero-ctrl{bottom:166px}
+  .quick{margin-top:-64px}
+  .quick a{padding:20px 16px;gap:12px;flex-direction:column;align-items:flex-start}
+  .quick .ic{width:44px;height:44px;border-radius:11px}
+  .quick .ic svg{width:22px;height:22px}
+  .quick strong{font-size:16px}
+  .quick small{font-size:12px}
+  section.sec{padding:76px 0}
+  .sec-hd{flex-direction:column;align-items:flex-start;margin-bottom:30px}
+  .sec-hd h2{font-size:28px}
+  .biz-grid{grid-template-columns:1fr}
+  .pgrid{grid-template-columns:1fr}
+  .wk,.wk.big,.wk.wide,.listcard.wide{grid-column:auto;min-height:240px}
+  .listcard.mini li{grid-template-columns:52px 1fr}
+  .pub{grid-template-columns:1fr}
+  .listcard{padding:24px 20px}
+  .listcard li{grid-template-columns:52px 1fr;gap:4px 10px}
+  .listcard li .p{grid-column:2}
+  .stats{grid-template-columns:1fr 1fr}
+  .stat{padding:22px 18px}
+  .stat .v{font-size:32px}
+  .tl{grid-template-columns:1fr;gap:22px}
+  .tl::before{left:6px;right:auto;top:8px;bottom:8px;width:1px;height:auto}
+  .tl p{margin-top:6px;padding-left:24px}
+  .tl .yr{font-size:20px}
+  .cols{grid-template-columns:1fr}
+  .cols .loc{grid-column:auto}
+  .col{padding:26px 22px}
+  .cta-box{flex-direction:column;align-items:flex-start;padding:34px 26px}
+  .cta-box h2{font-size:24px}
+  .works-foot{flex-direction:column;align-items:flex-start;gap:14px}
+  footer .top{flex-direction:column;align-items:flex-start;gap:18px}
+  footer .fmenu{flex-wrap:wrap;gap:14px 20px}
+  footer .info span{display:block;white-space:normal;margin-right:0}
+  footer .info br{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- utility bar -->
+<div class="util">
+  <div class="wrap">
+    <div class="util-l">
+      <span>대표전화<b>041-546-6688</b></span>
+      <span>FAX<b>041-545-6344</b></span>
+      <span>E-mail<b>hd@hdenc.com</b></span>
+    </div>
+    <div class="util-r">
+      <a class="dl" href="#"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>지명원 다운로드</a>
+    </div>
+  </div>
+</div>
+
+<!-- header -->
+<header class="main">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="(주)현대이앤씨 홈">
+      <img class="mark" src="assets/logo-color.png" alt="HD ENC">
+      <span class="nm"><strong>(주)현대이앤씨</strong><small>HYUNDAI ENC</small></span>
+    </a>
+    <nav class="gnb">
+      <ul>
+        <li><a href="#">회사소개</a>
+          <div class="sub"><a href="#">인사말</a><a href="#">경영이념</a><a href="#">연혁</a><a href="#">면허·신용평가</a><a href="#">오시는 길</a></div></li>
+        <li><a href="#">사업분야</a>
+          <div class="sub"><a href="#">건설사업</a><a href="#">전문 엔지니어링</a><a href="#">사후관리</a></div></li>
+        <li><a href="#">시공실적</a>
+          <div class="sub"><a href="#">제약·GMP</a><a href="#">산업·물류</a><a href="#">공공·관공서</a><a href="#">상업·근린</a></div></li>
+        <li><a href="#">고객지원</a>
+          <div class="sub"><a href="#">견적문의</a><a href="#">지명원 다운로드</a></div></li>
+      </ul>
+    </nav>
+    <div class="hd-cta">
+      <a class="btn btn-navy" href="#">견적문의</a>
+      <button class="menu-btn" aria-label="전체 메뉴"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0b1f45" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<!-- hero -->
+<section class="hero" id="hero">
+  <div class="slide on" data-cap="경보제약 ADC동 신축공사 중 외부판넬공사" data-sub="조감도 · 2026"><div class="bg" style="background-image:url(assets/kyungbo-adc-render.jpg)"></div></div>
+  <div class="slide" data-cap="대한약품공업 1동 3층(주사제) GMP·크린룸 공사" data-sub="2,000평 · 2025"><div class="bg" style="background-image:url(assets/daehan-exterior.jpg)"></div></div>
+  <div class="slide" data-cap="대전 KT&amp;G 주차타워" data-sub="시공사진"><div class="bg" style="background-image:url(assets/ktng-parking.jpg)"></div></div>
+
+  <div class="wrap hero-in">
+    <span class="eyebrow"><i></i>SINCE 1980 · HYUNDAI ENC</span>
+    <h1>최선을 다해<br><em>최고를 만드는 기업</em></h1>
+    <p class="lead">1980년 현대공업사에서 시작해 제약 GMP·크린룸부터 공공·산업 시설까지. 철거·토목·건축과 공조·판넬·창호, 준공 뒤 사후관리까지 한 곳에서 책임집니다.</p>
+    <div class="hero-btns">
+      <a class="btn btn-white" href="#works">시공실적 보기 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6l6 6-6 6"/></svg></a>
+      <a class="btn btn-ghost" href="#">지명원 다운로드</a>
+    </div>
+  </div>
+  <div class="hero-cap" id="heroCap"><b>경보제약 ADC동 신축공사 중 외부판넬공사</b><span>조감도 · 2026</span></div>
+  <div class="hero-ctrl">
+    <div class="wrap">
+      <span class="count" id="heroCount">01 <span>/ 03</span></span>
+      <div class="dots" id="heroDots"><button class="on" aria-label="1번 슬라이드"></button><button aria-label="2번 슬라이드"></button><button aria-label="3번 슬라이드"></button></div>
+    </div>
+  </div>
+</section>
+
+<!-- quick menu -->
+<div class="quick">
+  <div class="wrap">
+    <ul>
+      <li><a href="#company"><span class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6M9 11h.01M15 11h.01"/></svg></span><span><strong>회사소개</strong><small>인사말 · 연혁 · 면허</small></span></a></li>
+      <li><a href="#biz"><span class="ic"><svg viewBox="0 0 24 24"><path d="M2 20h20M4 20V10l6-3v13M10 20V4l10 4v12"/><path d="M14 11h2M14 15h2"/></svg></span><span><strong>사업분야</strong><small>건설 · 엔지니어링 · 사후관리</small></span></a></li>
+      <li><a href="#works"><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="16" cy="8.5" r="1.4"/></svg></span><span><strong>시공실적</strong><small>2018–2026 · 102건</small></span></a></li>
+      <li class="hl"><a href="#contact"><span class="ic"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span><span><strong>견적문의</strong><small>041-546-6688</small></span></a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- business -->
+<section class="sec biz" id="biz">
+  <div class="wrap">
+    <div class="sec-hd">
+      <div><span class="kicker">BUSINESS</span><h2>설계·시공부터 사후관리까지,<br>세 가지 사업으로 책임집니다</h2></div>
+      <p>종합건설과 전문 엔지니어링을 함께 갖춰 제약·바이오 GMP 시설처럼 까다로운 현장도 끝까지 직접 시공합니다.</p>
+    </div>
+    <div class="biz-grid">
+      <article class="biz-card">
+        <div class="ph"><img src="assets/daehan-exterior.jpg" alt="대한약품공업 시공 현장"><span class="num">01</span></div>
+        <div class="tx">
+          <h3><small>CONSTRUCTION</small>건설사업</h3>
+          <ul><li>철거·토목·건축 종합건설</li><li>클린룸 (GMP, HACCP)</li><li>주거용 / 비주거용 건물</li><li>유틸리티 공사</li></ul>
+        </div>
+      </article>
+      <article class="biz-card">
+        <div class="ph"><img src="assets/cleanroom-glass.jpg" alt="크린룸 판넬·창호 시공"><span class="num">02</span></div>
+        <div class="tx">
+          <h3><small>ENGINEERING</small>전문 엔지니어링</h3>
+          <ul><li>공조설비</li><li>판넬공사</li><li>금속·창호공사</li></ul>
+        </div>
+      </article>
+      <article class="biz-card">
+        <div class="ph"><img src="assets/biz-maintenance.jpg" alt="설비 점검"><span class="num">03</span></div>
+        <div class="tx">
+          <h3><small>AFTER SERVICE</small>사후관리</h3>
+          <ul><li>GMP 시설 관련 리모델링</li><li>GMP 시설 유지보수</li><li>에너지 절감 V/E (Value Engineering)</li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- works -->
+<section class="sec works" id="works">
+  <div class="wrap">
+    <div class="sec-hd">
+      <div><span class="kicker">PROJECTS</span><h2>시설 유형별 시공실적</h2></div>
+      <a class="more" href="#">전체 실적 보기 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6l6 6-6 6"/></svg></a>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="on" data-t="p1" role="tab">제약·GMP <span class="c">61</span></button>
+      <button data-t="p2" role="tab">산업·물류</button>
+      <button data-t="p3" role="tab">공공·관공서</button>
+      <button data-t="p4" role="tab">상업·근린</button>
+    </div>
+
+    <!-- 제약·GMP -->
+    <div class="panel pgrid on" id="p1">
+      <a class="wk big" href="#"><img src="assets/cleanroom-hall.jpg" alt=""><div class="cap"><span class="tg">2025 · 2,000평</span><strong>대한약품공업 1동 3층(주사제)<br>GMP / 크린룸 공사</strong><small>대한약품공업㈜</small></div></a>
+      <a class="wk" href="#"><img src="assets/kyungbo-adc-render.jpg" alt=""><div class="cap"><span class="tg">2026 · 조감도</span><strong>ADC공장 신축공사 중 외부판넬공사</strong><small>㈜경보제약</small></div></a>
+      <a class="wk" href="#"><img src="assets/ckd-hazard-storage.jpg" alt=""><div class="cap"><span class="tg">2024</span><strong>천안공장 위험물 창고 신축공사</strong><small>㈜종근당</small></div></a>
+      <a class="wk wide" href="#"><img src="assets/cleanroom-line.jpg" alt=""><div class="cap"><span class="tg">2025</span><strong>주사제동 크린룸 내부 · 생산라인</strong><small>대한약품공업㈜</small></div></a>
+    </div>
+
+    <!-- 산업·물류 -->
+    <div class="panel pgrid" id="p2">
+      <a class="wk big" href="#"><img src="assets/sejong-food-factory.jpg" alt=""><div class="cap"><span class="tg">식품 공장</span><strong>세종시 냉동 식품 공장</strong><small>시공사진</small></div></a>
+      <a class="wk" href="#"><img src="assets/umtree-wastewater.jpg" alt=""><div class="cap"><span class="tg">2024</span><strong>폐수처리장 신축공사</strong><small>(주)움트리</small></div></a>
+      <a class="wk" href="#"><img src="assets/factory-01.jpg" alt=""><div class="cap"><span class="tg">공장</span><strong>공장 신축 공사</strong><small>시공사진</small></div></a>
+      <div class="listcard wide mini">
+        <h4>산업·물류 주요 실적 <span>지명원 기재 기준</span></h4>
+        <ul>
+          <li><span class="y">2024</span><span class="o">에스티파트너㈜</span><span class="p">기계설비 제조공장 신축공사</span></li>
+          <li><span class="y">2021</span><span class="o">㈜다스</span><span class="p">아산공장 생산라인 구축공사</span></li>
+          <li><span class="y">2020</span><span class="o">알레르망</span><span class="p">예산공장 크린룸 시설 및 냉동 공조시설</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 공공·관공서 -->
+    <div class="panel pub" id="p3">
+      <div class="listcard">
+        <h4>공공·관공서 주요 실적 <span>지명원 기재 기준</span></h4>
+        <p class="note">현장 사진은 준비되는 대로 추가됩니다.</p>
+        <ul>
+          <li><span class="y">2025</span><span class="o">경찰대학교</span><span class="p">수해 복구 시설공사</span></li>
+          <li><span class="y">2024</span><span class="o">논산시청</span><span class="p">특별교통수단 이동지원센터 신축공사</span></li>
+          <li><span class="y">2024</span><span class="o">아산시청</span><span class="p">미래도시관리사무소 리모델링 공사</span></li>
+          <li><span class="y">2024</span><span class="o">아산시 보건소</span><span class="p">배방보건지소 리모델링 공사</span></li>
+          <li><span class="y">2023</span><span class="o">예산국토관리사무소</span><span class="p">국도21호선 가드레일 토목공사</span></li>
+          <li><span class="y">2022</span><span class="o">충남교육지원청</span><span class="p">도고초등학교 리모델링 공사</span></li>
+          <li><span class="y">2021</span><span class="o">아산경찰서</span><span class="p">청사 본관동 보수 보강공사</span></li>
+        </ul>
+      </div>
+      <div class="pub-side">
+        <div>
+          <div class="big">41<small>건</small></div>
+          <p>공공·산업·상업 등 일반 시공실적 (2018–2026). 지자체·경찰·교육청·국방부 발주 공사를 꾸준히 수행해 왔습니다.</p>
+        </div>
+        <div class="orgs"><span>아산시청</span><span>아산경찰서</span><span>경찰대학교</span><span>국방부</span><span>논산시청</span><span>충남교육지원청</span><span>보령교육청</span><span>예산국토관리사무소</span></div>
+      </div>
+    </div>
+
+    <!-- 상업·근린 -->
+    <div class="panel pgrid" id="p4">
+      <a class="wk big" href="#"><img src="assets/nabi-render-02.jpg" alt=""><div class="cap"><span class="tg">2026 · 설계 렌더</span><strong>나비스퀘어 컨벤션 신축공사</strong><small>나비스퀘어</small></div></a>
+      <a class="wk" href="#"><img src="assets/ktng-parking.jpg" alt=""><div class="cap"><span class="tg">주차타워</span><strong>대전 KT&amp;G 주차타워</strong><small>KT&amp;G</small></div></a>
+      <a class="wk" href="#"><img src="assets/retail-02.jpg" alt=""><div class="cap"><span class="tg">근린상가</span><strong>일반 상가 신축 공사</strong><small>시공사진</small></div></a>
+      <a class="wk wide" href="#"><img src="assets/retail-03.jpg" alt=""><div class="cap"><span class="tg">근린상가</span><strong>공장 및 일반 상가 신축 공사</strong><small>시공사진</small></div></a>
+    </div>
+
+    <div class="works-foot">
+      <span>2018–2026 지명원 기재 기준 · 제약·GMP 61건 / 일반 41건, 총 102건</span>
+      <span>사진은 실제 시공사진이며 ‘조감도·렌더’ 표기는 설계 이미지입니다.</span>
+    </div>
+  </div>
+</section>
+
+<!-- company -->
+<section class="sec company" id="company">
+  <div class="wrap">
+    <div class="sec-hd">
+      <div><span class="kicker">COMPANY</span><h2>1980년부터 이어온 시공 경험</h2></div>
+      <p>현대공업사에서 현대종합공사를 거쳐 종합건설 법인 (주)현대이앤씨로. 전문건설 면허를 늘리며 직접 시공 범위를 넓혀 왔습니다.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="lb">매출액</div><div class="v">250<small>억원</small></div><div class="s">25,000백만원 · 지명원 기준</div></div>
+      <div class="stat"><div class="lb">시공실적</div><div class="v">102<small>건</small></div><div class="s">2018–2026 · 제약·GMP 61건</div></div>
+      <div class="stat"><div class="lb">사업장 부지</div><div class="v">1,250<small>평</small></div><div class="s">공장동 120평 · 사무실 60평</div></div>
+      <div class="stat"><div class="lb">기업신용평가</div><div class="v">BB0</div><div class="s">NICE D&amp;B · 2026.04 평가</div></div>
+    </div>
+    <ol class="tl">
+      <li><span class="yr">1980</span><p><b>현대공업사 창립</b>건축시공 사업 시작</p></li>
+      <li><span class="yr">2003</span><p><b>현대종합공사</b>사명 변경</p></li>
+      <li><span class="yr">2017</span><p><b>(주)현대이앤씨 설립</b>법인 전환 및 종합건설 설립</p></li>
+      <li><span class="yr">2024</span><p><b>금속창호지붕공사업</b>전문건설면허 추가 등록</p></li>
+      <li class="now"><span class="yr">2025</span><p><b>구조물해체비계공사업</b>전문건설면허 추가 등록</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- bottom 3 cols -->
+<section class="sec" id="contact">
+  <div class="wrap">
+    <div class="cols">
+      <div class="col greet">
+        <h3>GREETINGS <a href="#">인사말 전문 →</a></h3>
+        <div class="q">“단순하고 일시적인 파트너보다, 항상 고객이 만족하고 신뢰하는 기업이 되겠습니다.”</div>
+        <p>아파트, 상가, 숙박업, 비영리단체, 제약회사 등 다양한 건축시공 경험과 축적된 기술력을 바탕으로 새로운 도전을 이어가는 종합건설사입니다.</p>
+        <div class="sign">(주)현대이앤씨 대표이사 <b>이주희</b></div>
+      </div>
+      <div class="col">
+        <h3>2026 RECENT WORKS <a href="#">더보기 →</a></h3>
+        <ul class="recent">
+          <li><span class="tg">GMP</span><span class="t">ADC공장 신축공사 중 외부판넬공사<small>㈜경보제약</small></span></li>
+          <li><span class="tg">GMP</span><span class="t">송도공장 외벽 SGP 판넬 교체 및 공조실 배관 관통부 공사<small>㈜바이넥스</small></span></li>
+          <li><span class="tg">GMP</span><span class="t">위험물보관소 신축공사<small>안국약품㈜</small></span></li>
+          <li><span class="tg">GMP</span><span class="t">천안공장 폐기물 보관소 증설 공사<small>㈜종근당</small></span></li>
+          <li><span class="tg g">일반</span><span class="t">나비스퀘어 컨벤션 신축공사<small>나비스퀘어</small></span></li>
+        </ul>
+      </div>
+      <div class="col loc">
+        <h3>LOCATION <a href="#">오시는 길 →</a></h3>
+        <div class="map"><img src="assets/hq-aerial.jpg" alt="현대이앤씨 사업부지 항공사진"><span class="pin">사업부지 1,250평</span></div>
+        <dl>
+          <dt>주소</dt><dd>충남 아산시 장존길 197-8 (장존동)</dd>
+          <dt>TEL</dt><dd><a href="tel:0415466688">041-546-6688</a></dd>
+          <dt>FAX</dt><dd>041-545-6344</dd>
+          <dt>E-mail</dt><dd>hd@hdenc.com</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- cta -->
+<section class="cta">
+  <div class="wrap">
+    <div class="cta-box">
+      <div>
+        <h2>GMP 시설 신축·증축·리모델링,<br>현장 상황부터 함께 검토하겠습니다.</h2>
+        <p>견적 및 시공 문의 · 평일 대표전화 또는 온라인 문의</p>
+      </div>
+      <div class="act">
+        <span class="tel">041-546-6688</span>
+        <a class="btn btn-white" href="#">온라인 견적문의</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div class="flogo"><img class="m" src="assets/logo-white.png" alt="HD ENC"><img class="n" src="assets/name-white.png" alt="(주)현대이앤씨"></div>
+      <div class="fmenu"><a href="#">회사소개</a><a href="#">사업분야</a><a href="#">시공실적</a><a href="#">고객지원</a><a href="#">개인정보처리방침</a></div>
+    </div>
+    <div class="info">
+      <span><b>상호</b>(주)현대이앤씨</span><span><b>대표이사</b>이주희</span><span><b>사업자등록번호</b>548-87-00653</span><br>
+      <span><b>주소</b>충남 아산시 장존길 197-8 (장존동)</span><span><b>TEL</b>041-546-6688</span><span><b>FAX</b>041-545-6344</span><span><b>E-mail</b>hd@hdenc.com</span>
+      <div class="copy">© HYUNDAI ENC. All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // hero slider
+  var slides=[].slice.call(document.querySelectorAll('.hero .slide'));
+  var dots=[].slice.call(document.querySelectorAll('#heroDots button'));
+  var cap=document.getElementById('heroCap'), cnt=document.getElementById('heroCount');
+  var cur=0, timer;
+  function go(i){
+    slides[cur].classList.remove('on'); dots[cur].classList.remove('on');
+    cur=(i+slides.length)%slides.length;
+    slides[cur].classList.add('on'); dots[cur].classList.add('on');
+    cap.innerHTML='<b>'+slides[cur].dataset.cap+'</b><span>'+slides[cur].dataset.sub+'</span>';
+    cnt.innerHTML=('0'+(cur+1))+' <span>/ 0'+slides.length+'</span>';
+  }
+  function start(){ clearInterval(timer); timer=setInterval(function(){go(cur+1)},5500); }
+  dots.forEach(function(d,i){ d.addEventListener('click',function(){go(i);start();}); });
+  start();
+  // tabs
+  var tabs=[].slice.call(document.querySelectorAll('.tabs button'));
+  tabs.forEach(function(b){
+    b.addEventListener('click',function(){
+      tabs.forEach(function(x){x.classList.remove('on')});
+      document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('on')});
+      b.classList.add('on'); document.getElementById(b.dataset.t).classList.add('on');
+    });
+  });
+})();
+</script>
+</body>
+</html>
